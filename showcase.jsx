@@ -1,3 +1,4 @@
+import { Draw, InnerTitle } from './components/ui/draw'
 ﻿import World from './World.jsx'
 import React,{useEffect,useRef,useState} from 'react'
 
@@ -20,8 +21,10 @@ const projects=[
 ]
 export function Work(){
  const dialog=useRef(null)
+ const workRef=useRef(null)
  const [index,setIndex]=useState(0)
  const [file,title]=projects[index]
+ const [paused,setPaused]=useState(false)
  function step(delta){
   setIndex(i=>(i+delta+projects.length)%projects.length)
  }
@@ -35,6 +38,16 @@ export function Work(){
   document.querySelectorAll('.step').forEach(el=>observer.observe(el))
   return ()=>observer.disconnect()
  },[])
+ useEffect(()=>{
+  if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+  const root=workRef.current
+  if(!root) return undefined
+  let visible=false
+  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting},{threshold:.35})
+  io.observe(root)
+  const id=setInterval(()=>{if(visible) setIndex(i=>(i+1)%projects.length)},3800)
+  return ()=>{clearInterval(id);io.disconnect()}
+ },[paused])
  const [grid,setGrid]=useState(false)
  const drag=useRef(null)
  const moved=useRef(false)
@@ -72,9 +85,9 @@ export function Work(){
   setIndex(i)
   dialog.current.showModal()
  }
- return <div className="work" id="work"><section className="wrap">
+ return <div className="work" id="work" ref={workRef}><section className="wrap">
   <small>Webnxt portfolio</small>
-  <div className="workHead"><h2>Selected work.</h2>
+  <div className="workHead"><h2><Draw>Selected work.</Draw></h2>
    <button className="switch" onClick={()=>setGrid(!grid)}>{grid?'◉  Reel view':'▦  Grid view'}</button>
   </div>
   {grid?<div className="gallery">{projects.map(([src,name],i)=>
@@ -82,7 +95,8 @@ export function Work(){
     <div><img src={'/'+src+'.webp'} alt=""/></div>
     <span>{name}<span aria-hidden="true">↗</span></span>
    </button>)}</div>:
-   <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}>
+   <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}
+    onPointerEnter={()=>setPaused(true)} onPointerLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}}>
     <div className="stage"><World projects={projects} index={index}/>
      {projects.map(([src,name],i)=>{
       const offset=(i-index+projects.length+3)%projects.length-3
@@ -103,7 +117,7 @@ export function Work(){
     </div>
     <div className="controls">
      <button onClick={()=>step(-1)} aria-label="Previous slide">←</button>
-     <div aria-live="polite"><small>0{index+1} / 0{projects.length}</small><h3 key={file}>{title}</h3></div>
+     <div aria-live="polite"><small>0{index+1} / 0{projects.length}</small><h3 key={file}><InnerTitle>{title}</InnerTitle></h3></div>
      <button onClick={()=>step(1)} aria-label="Next slide">→</button>
     </div>
     <div className="ticks">{projects.map(([src,name],i)=><button key={src} aria-label={'Select '+name} aria-current={i===index} onClick={()=>setIndex(i)}/>)}</div>
@@ -122,12 +136,12 @@ export function Work(){
  </section></div>
 }
 export function Process(){
- return <section className="wrap process"><small>Landing page timeline</small><h2>From brief to launch.</h2>
+ return <section className="wrap process"><small>Landing page timeline</small><h2><Draw>From brief to launch.</Draw></h2>
   <div>{[
    ['Reserve your spot','Choose a package, confirm the scope on WhatsApp and book with ₹999.'],
    ['Share your assets','Send your logo, photos, copy and the action you want visitors to take.'],
    ['Go live','Review your landing page for launch within 48–72 hours of sharing your assets.']
-  ].map(([title,body],i)=><div className="step" key={title}><small>0{i+1}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
+  ].map(([title,body],i)=><div className="step" key={title}><small>0{i+1}</small><h3><InnerTitle>{title}</InnerTitle></h3><p>{body}</p></div>)}</div>
  </section>
 }
 

@@ -1,0 +1,591 @@
+import { Draw, InnerTitle } from './components/ui/draw'
+﻿import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useEffect, useRef, useState } from 'react'
+import { offers, money, chat, hello, faqs, services, launchLabel } from './data.js'
+import { Logo } from './showcase.jsx'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const CATEGORY_BG = {
+  'Landing pages': '/sharda.webp',
+  Websites: '/kota.webp',
+  'E-commerce': '/manasvi.webp',
+  'Social media': '/meraki.webp'
+}
+
+const PROCESS_STEPS = [
+  [
+    'Reserve your spot',
+    'Choose a package, confirm the scope on WhatsApp and book with ₹999.'
+  ],
+  [
+    'Share your assets',
+    'Send your logo, photos, copy and the action you want visitors to take.'
+  ],
+  [
+    'Go live',
+    'Review your landing page for launch within 48–72 hours of sharing your assets.'
+  ]
+]
+
+const WHY_POINTS = [
+  {
+    image: "/manasvi.webp",
+    title: 'Craft you can see',
+    body: 'Every delivery is designed in-house — from campaign landings to 3D pages and stores. Browse the portfolio reel before you book; the work speaks first.'
+  },
+  {
+    image: "/windsor.webp",
+    title: 'Packages, not guesswork',
+    body: 'Scope, support windows and starting prices are listed up front. No vague “custom quotes only” — you know what you are buying before the ₹999 advance.'
+  },
+  {
+    image: "/sharda.webp",
+    title: 'WhatsApp-first booking',
+    body: 'Enquire with a prefilled message, confirm details with a human, then pay the booking advance when you are ready. No opaque checkout flows.'
+  },
+  {
+    image: "/meraki.webp",
+    title: 'Launch pricing, honestly',
+    body: '30% off selected opening packages for the 14 December grand launch. We confirm the exact discounted price with you on WhatsApp — no hidden tiers.'
+  },
+  {
+    image: "/lit.webp",
+    title: 'Built to go live',
+    body: 'Landing pages target 48–72 hours once assets land. Larger sites agree timelines before booking so you are not left wondering when you ship.'
+  }
+]
+
+function useMotionOk() {
+  const [ok, setOk] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return !matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setOk(!motion.matches)
+    motion.addEventListener('change', sync)
+    sync()
+    return () => motion.removeEventListener('change', sync)
+  }, [])
+  return ok
+}
+
+function Sculpture() {
+  const ref = useRef()
+  useEffect(() => {
+    let cleanup
+    let active = true
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      import('./art.js')
+        .then(({ mount }) => {
+          if (active) cleanup = mount(ref.current)
+        })
+        .catch(() => {})
+    })
+    if (ref.current) observer.observe(ref.current)
+    return () => {
+      active = false
+      observer.disconnect()
+      cleanup?.()
+    }
+  }, [])
+  return (
+    <div className="art offersBoostArt" ref={ref} aria-hidden="true">
+      <strong>%</strong>
+    </div>
+  )
+}
+
+function marqueeSegments() {
+  const date = launchLabel()
+  return [date, 'GRAND LAUNCH', '30% OFF', 'WEBNXT', 'YOUR NEXT DIGITAL MOVE']
+}
+
+function MarqueeTrack({ ariaHidden }) {
+  const items = marqueeSegments()
+  return (
+    <MotionDiv className="marqueeTrack" aria-hidden={ariaHidden || undefined}>
+      {items.map((text, i) => (
+        <span key={`${text}-${i}`} className="marqueeItem">
+          {text}
+          <span className="marqueeSep" aria-hidden="true">
+            ✦
+          </span>
+        </span>
+      ))}
+    </MotionDiv>
+  )
+}
+
+const MotionDiv = React.forwardRef(function MotionDiv({ className, children, ...rest }, ref) {
+  return (
+    <div ref={ref} className={className} {...rest}>
+      {children}
+    </div>
+  )
+})
+
+export function LaunchMarquee() {
+  const railRef = useRef(null)
+  const motionOk = useMotionOk()
+
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail || !motionOk) return undefined
+    const half = () => rail.scrollWidth / 2
+    const tween = gsap.to(rail, {
+      x: () => -half(),
+      duration: () => Math.max(22, half() / 52),
+      ease: 'none',
+      repeat: -1
+    })
+    const onResize = () => {
+      gsap.set(rail, { x: 0 })
+      tween.invalidate().restart()
+    }
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      tween.kill()
+    }
+  }, [motionOk])
+
+  return (
+    <div className="marquee" role="marquee" aria-label="Grand launch announcement">
+      <div className="marqueeViewport">
+        <div className="marqueeRail" ref={railRef}>
+          <MarqueeTrack />
+          <MarqueeTrack ariaHidden />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function OffersSection() {
+  const [category, select] = useState('Landing pages')
+  const sectionRef = useRef(null)
+  const burstRef = useRef(null)
+  const motionOk = useMotionOk()
+  const bg = CATEGORY_BG[category] ?? '/sharda.webp'
+  const subline =
+    launchLabel() === 'GRAND LAUNCH TODAY'
+      ? 'GRAND LAUNCH TODAY — 30% OFF'
+      : '14 DECEMBER — GRAND LAUNCH SPECIAL'
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || !motionOk) return undefined
+    const ctx = gsap.context(() => {
+      gsap.from(burstRef.current, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          toggleActions: 'play none none reverse'
+        },
+        scale: 0.72,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'back.out(1.4)'
+      })
+      gsap.from('.offersBoostCard', {
+        scrollTrigger: {
+          trigger: '.offersBoostCards',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 36,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.55,
+        ease: 'power3.out'
+      })
+    }, section)
+    return () => ctx.revert()
+  }, [motionOk, category])
+
+  return (
+    <section id="offers" className="offersBoost" ref={sectionRef}>
+      <Sculpture />
+      <div
+        className="offersBoostBg"
+        aria-hidden="true"
+        style={{ '--offers-bg': `url(${bg})` }}
+        key={category}
+      />
+      <div className="offersBoostVeil" aria-hidden="true" />
+
+      <div className="wrap offersBoostInner">
+        <header className="offersBoostHead">
+          <small>Opening offers</small>
+          <div className="offersBoostBurst" ref={burstRef}>
+            <p className="offersBoostPercent" aria-label="30 percent off">
+              <Draw>30% OFF</Draw>
+            </p>
+            <p className="offersBoostSub">{subline}</p>
+          </div>
+          <h2 className="offersBoostTitle"><Draw>Pick your package.</Draw></h2>
+        </header>
+
+        <div className="tabs offersBoostTabs" role="tablist" aria-label="Offer categories">
+          {Object.keys(offers).map(k => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={category === k}
+              aria-pressed={category === k}
+              onClick={() => select(k)}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+
+        <div className="cards offersBoostCards" key={category} aria-live="polite">
+          {offers[category].map(([name, price, detail]) => {
+            const sale = money((price * 7) / 10)
+            const wa = chat(
+              `Hi Webnxt! I'm interested in ${name} at ${sale} with the 30% opening discount. How do I book?`
+            )
+            return (
+              <article key={name} className="offersBoostCard">
+                <h3><InnerTitle>{name}</InnerTitle></h3>
+                <p>{detail}</p>
+                <div className="price offersBoostPrice">
+                  {sale} <del>{money(price)}</del>
+                </div>
+                <a className="btn" href={wa}>
+                  Enquire on WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function WhySection() {
+  const sectionRef = useRef(null)
+  const stackRef = useRef(null)
+  const [active, setActive] = useState(0)
+  const motionOk = useMotionOk()
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const stack = stackRef.current
+    if (!section || !stack) return undefined
+
+    if (!motionOk || matchMedia('(max-width: 899px)').matches) {
+      gsap.set(stack.querySelectorAll('.whyCard'), { clearProps: 'transform,opacity,zIndex' })
+      return undefined
+    }
+
+    const cards = [...stack.querySelectorAll('.whyCard')]
+    const layout = progress => {
+      const n = cards.length
+      const idx = Math.min(n - 1, Math.max(0, Math.round(progress * (n - 1))))
+      setActive(idx)
+      cards.forEach((card, i) => {
+        const delta = i - progress * (n - 1)
+        const abs = Math.abs(delta)
+        gsap.set(card, {
+          y: delta * 28,
+          x: delta * 10,
+          rotationY: delta * -6,
+          scale: 1 - abs * 0.06,
+          opacity: abs > 1.6 ? 0 : 1 - abs * 0.28,
+          zIndex: Math.round(40 - abs * 10),
+          transformPerspective: 900,
+          force3D: true
+        })
+      })
+    }
+
+    layout(0)
+    const st = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${Math.min(innerHeight * 1.6, 1400)}`,
+      pin: true,
+      scrub: 0.65,
+      anticipatePin: 0.4,
+      onUpdate: self => layout(self.progress)
+    })
+
+    return () => st.kill()
+  }, [motionOk])
+
+  return (
+    <section className="whySection" ref={sectionRef} aria-labelledby="why-heading">
+      <div className="whyBg" aria-hidden="true">
+        <img src="/sharda.webp" alt="" loading="lazy" />
+        <img src="/meraki.webp" alt="" loading="lazy" />
+        <div className="whyBgGrain" />
+      </div>
+      <div className="wrap whyInner">
+        <header className="whyHead">
+          <small>Why Webnxt</small>
+          <h2 id="why-heading"><Draw>Built for brands that want to ship.</Draw></h2>
+          <p className="whyLead">
+            No vanity metrics — just how we work, what you get, and how to book the grand launch
+            pricing.
+          </p>
+          <ol className="whyTicks" aria-hidden="true">
+            {WHY_POINTS.map((_, i) => (
+              <li key={i} data-active={i === active || undefined} />
+            ))}
+          </ol>
+          <a className="btn whyCta" href="#offers">
+            See launch packages <span aria-hidden="true">↓</span>
+          </a>
+        </header>
+
+        <div className="whyStack" ref={stackRef} aria-live="polite">
+          {WHY_POINTS.map((item, i) => (
+            <article key={item.title} className="whyCard" style={{ backgroundImage: `linear-gradient(100deg, #fff 5%, #f1fffded 55%, #d9fffa88), url(${item.image})` }} data-active={i === active || undefined}>
+              <span className="whyCardIndex">0{i + 1}</span>
+              <h3><InnerTitle key={i === active ? "active" : "idle"}>{item.title}</InnerTitle></h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ProcessSection() {
+  const sectionRef = useRef(null)
+  const lineRef = useRef(null)
+  const [filled, setFilled] = useState(0)
+  const motionOk = useMotionOk()
+  const stepCount = PROCESS_STEPS.length
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || !motionOk) return undefined
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('processBoostShown')
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.12 }
+    )
+    section.querySelectorAll('.processBoostStep').forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [motionOk])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const line = lineRef.current
+    if (!section || !line || !motionOk) return undefined
+    const st = ScrollTrigger.create({
+      trigger: section,
+      start: 'top 75%',
+      end: 'bottom 45%',
+      scrub: 0.55,
+      onUpdate: self => {
+        const p = self.progress
+        line.style.setProperty('--process-fill', `${p * 100}%`)
+        setFilled(Math.min(stepCount, Math.floor(p * stepCount + 0.001) + (p > 0.02 ? 1 : 0)))
+      }
+    })
+    return () => st.kill()
+  }, [motionOk, stepCount])
+
+  return (
+    <section className="processBoost wrap" ref={sectionRef} aria-labelledby="process-heading">
+      <small>Landing page timeline</small>
+      <h2 id="process-heading"><Draw>From brief to launch.</Draw></h2>
+
+      <div className="processMilestones" aria-hidden="true">
+        <div className="processBoostConnector" ref={lineRef}>
+          <span className="processBoostConnectorFill" />
+        </div>
+        {PROCESS_STEPS.map((_, i) => (
+          <a
+            key={i}
+            className="processDot"
+            href={`#process-step-${i + 1}`}
+            data-active={i < filled || undefined}
+            data-current={i === filled - 1 || undefined}
+            aria-label={`Step ${i + 1}`}
+          >
+            <span>{i + 1}</span>
+          </a>
+        ))}
+      </div>
+
+      <div className="processBoostTimeline">
+        {PROCESS_STEPS.map(([title, body], i) => (
+          <div
+            className="processBoostStep"
+            id={`process-step-${i + 1}`}
+            key={title}
+            data-done={i < filled || undefined}
+          >
+            <small>0{i + 1}</small>
+            <h3><InnerTitle>{title}</InnerTitle></h3>
+            <p>{body}</p>
+            <a className="processStepLink" href={i === 0 ? '#offers' : hello}>
+              {i === 0 ? 'Pick a package →' : i === 1 ? 'WhatsApp assets →' : 'Talk launch →'}
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function FaqSection() {
+  const sectionRef = useRef(null)
+  const motionOk = useMotionOk()
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || !motionOk) return undefined
+    const ctx = gsap.context(() => {
+      gsap.from('.faqBoost details', {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 82%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 16,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 0.4,
+        ease: 'power2.out'
+      })
+    }, section)
+    return () => ctx.revert()
+  }, [motionOk])
+
+  return (
+    <section id="faq" className="faqBoost wrap" ref={sectionRef} aria-labelledby="faq-heading">
+      <small>Before you book</small>
+      <h2 id="faq-heading"><Draw>Common questions.</Draw></h2>
+      {faqs.map(([q, a]) => (
+        <details key={q}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </section>
+  )
+}
+
+export function ContactBand() {
+  const label = launchLabel()
+  const dateLine =
+    label === 'GRAND LAUNCH TODAY' ? 'Today is the grand launch' : 'Grand launch · 14 December'
+  const wa = chat(
+    "Hi Webnxt! I'd like to claim the 30% grand opening offer — please confirm my package and price."
+  )
+
+  return (
+    <section className="contactBand" aria-labelledby="contact-band-heading">
+      <div className="wrap contactBandInner">
+        <div className="contactBandCopy">
+          <p className="contactBandEyebrow">{dateLine}</p>
+          <h2 id="contact-band-heading">
+            <Draw>Lock in</Draw> <em><Draw delay={.16}>30% off</Draw></em> <Draw delay={.32}>before you build.</Draw>
+          </h2>
+          <p className="contactBandLead">
+            Send a WhatsApp message or email — we confirm scope and opening price before your ₹999
+            booking advance.
+          </p>
+        </div>
+        <MotionDiv className="contactBandCtas">
+          <a className="btn dark contactBandBtn" href={wa}>
+            WhatsApp us <span aria-hidden="true">✦</span>
+          </a>
+          <a className="btn contactBandBtn" href="mailto:support@webnxt.co">
+            support@webnxt.co
+          </a>
+          <a className="contactBandGhost" href={hello}>
+            Or use the quick hello message ↗
+          </a>
+        </MotionDiv>
+      </div>
+    </section>
+  )
+}
+
+export function CinematicFooter() {
+  const launchMsg =
+    launchLabel() === 'GRAND LAUNCH TODAY'
+      ? 'Grand launch is live — 30% opening offers on selected packages.'
+      : '14 December grand launch — 30% off selected packages. Enquire to confirm your price.'
+
+  const nav = [
+    { href: '#offers', label: 'Packages' },
+    { href: '#work', label: 'Work' },
+    { href: '#faq', label: 'FAQs' },
+    { href: 'https://webnxt.co/', label: 'About Webnxt ↗' }
+  ]
+
+  const serviceAnchors = services.slice(0, 4).map(s => ({
+    href: '#offers',
+    label: s.label
+  }))
+
+  const wa = chat('Hi Webnxt! I have a question about your services.')
+
+  return (
+    <footer className="cinematicFooter">
+      <p className="cinematicFooterWordmark" aria-hidden="true">
+        WEBNXT
+      </p>
+      <div className="wrap cinematicFooterInner">
+        <div className="cinematicFooterBrand">
+          <a href="#home" className="cinematicFooterLogoLink">
+            <Logo />
+          </a>
+          <p className="cinematicFooterTagline"><Draw>LET&apos;S CREATE WHAT&apos;S NEXT.</Draw></p>
+          <p className="cinematicFooterLaunch">{launchMsg}</p>
+        </div>
+
+        <nav className="cinematicFooterNav" aria-label="Footer">
+          {nav.map(link => (
+            <a key={link.href + link.label} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <nav className="cinematicFooterServices" aria-label="Services">
+          {serviceAnchors.map(link => (
+            <a key={link.label} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="cinematicFooterContact">
+          <a href="mailto:support@webnxt.co">support@webnxt.co</a>
+          <a href="tel:+919203285340">+91 92032 85340</a>
+          <a className="btn dark cinematicFooterWa" href={wa}>
+            WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p className="cinematicFooterLegal">
+          © {new Date().getFullYear()} Webnxt. Opening offers subject to confirmation on WhatsApp.
+          Prices on this page are starting points before discount unless stated otherwise.
+        </p>
+      </div>
+    </footer>
+  )
+}

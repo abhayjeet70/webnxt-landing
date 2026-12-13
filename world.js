@@ -153,7 +153,7 @@ function buildOffice(scene,texture){
   drum(stage,0xffebb0,x,3.375,-1.24,.43,.045)
  }
  return {camera,draw(t,x,y,scroll){
-  const angle=.76+x*.28+scroll*.18
+  const angle=.78+x*.12+scroll*.54
   camera.position.set(Math.sin(angle)*18,13+y*3,Math.cos(angle)*18)
   camera.lookAt(0,2.08,0)
   heads.forEach((h,i)=>{h.rotation.y=Math.sin(t*.8+i*2)*.26;h.rotation.x=Math.sin(t*1.8+i)*.08})
@@ -228,6 +228,8 @@ export function mountWorld(el,files,index){
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))
  const scene=new T.Scene()
  const office=!files
+ const studio=office && el.closest('.studioSectionGrid')
+ let orbit=0
  renderer.shadowMap.enabled=office
  renderer.shadowMap.type=T.PCFShadowMap
  renderer.shadowMap.autoUpdate=false
@@ -278,7 +280,19 @@ export function mountWorld(el,files,index){
   time+=reduced?0:dt
   x=reduced?0:T.MathUtils.damp(x,tx,5,dt)
   y=reduced?0:T.MathUtils.damp(y,ty,5,dt)
-  const scroll=reduced?0:clamp(-el.getBoundingClientRect().top/el.clientHeight,0,1)
+  // The canvas sticks in place. Track the grid that keeps scrolling behind it.
+  let scroll=0
+  if(studio && !reduced){
+   const stacked=matchMedia('(max-width: 790px)').matches
+   const rect=(stacked?el:studio).getBoundingClientRect()
+   const start=innerHeight*.8
+   const travel=stacked ? start+rect.height*.45 : start+rect.height-el.clientHeight-92
+   const progress=clamp((start-rect.top)/Math.max(1,travel),0,1)
+   orbit=T.MathUtils.damp(orbit,progress*2-1,7,dt)
+   scroll=orbit
+  }else if(!office && !reduced){
+   scroll=clamp(-el.getBoundingClientRect().top/el.clientHeight,0,1)
+  }
   world.draw(time,x,y,scroll,dt,reduced,drag)
   renderer.render(scene,world.camera)
   el.classList.add('rendered')

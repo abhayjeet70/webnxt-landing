@@ -1,0 +1,48 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components";
+.strokeWord {
+  display:inline-block;
+  position:relative;
+  vertical-align:top;
+  line-height:inherit;
+  max-width:100%;
+  white-space:nowrap;
+  text-shadow:none;
+}
+.strokeMeasure {opacity:0}
+.strokeWord > svg {
+  position:absolute; inset:0; width:100%; height:1em; overflow:visible;
+  stroke:none; stroke-width:0; fill:currentColor; pointer-events:auto;
+}
+.strokeWord svg text {font-size:100px}
+.strokeWord svg g[stroke] {stroke-linecap:round}
+@media (prefers-reduced-motion:reduce),print {
+  .strokeMeasure {opacity:1}
+  .strokeWord > svg {display:none}
+}
+
+/* Keep the accessible label out of layout even without Tailwind utilities. */
+.slideAccessible {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+.slideWord {
+  display:inline-block;
+  white-space:nowrap;
+  vertical-align:top;
+  overflow:clip;
+  padding-block:.065em;
+  margin-block:-.065em;
+}
+.slidePart {display:inline-block;vertical-align:top}
+@media print {
+  .slidePart {transform:none!important}
+}
