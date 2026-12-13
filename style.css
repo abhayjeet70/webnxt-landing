@@ -65,10 +65,36 @@ summary:after{content:'+'}
 details[open] summary:after{content:'−'}
 details p{max-width:740px;margin-top:0}
 @keyframes enter{from{opacity:0;transform:perspective(800px) rotateX(-8deg) translateY(22px)}}
-.opening{position:fixed;inset:0;z-index:20;background:radial-gradient(#d6f0f4,#f8fefe 65%);display:grid;place-items:center;pointer-events:none;animation:curtain .55s .8s cubic-bezier(.75,0,.18,1) forwards}
-.opening div{background:white;border:2px solid;border-radius:24px;box-shadow:0 6px;padding:14px 24px;position:relative;animation:rise .8s both}
-.opening img{width:min(62vw,204px);height:auto}
-.opening div:after{content:'';position:absolute;inset:auto 8% -36px;height:10px;border:2px solid;border-radius:20px;background:var(--blue);transform-origin:left;animation:load .86s both}
+.opening{
+ position:fixed;inset:0;z-index:20;pointer-events:none;
+ background:radial-gradient(ellipse at center,#cef5ef,#f8fefe 72%);
+ display:grid;place-items:center;align-content:center;gap:min(5svh,36px);
+ animation:curtain .48s 1.08s cubic-bezier(.75,0,.18,1) forwards;
+}
+.openingLogo{
+ background:white;border:2px solid;border-radius:18px;box-shadow:0 5px;
+ padding:min(2svh,10px) 20px;animation:rise .42s both;
+}
+.openingLogo img{display:block;width:min(40vw,22svh,170px);height:auto}
+.openingTitle{
+ display:grid;justify-items:center;gap:.09em;text-align:center;
+ font:400 min(14.4vw,16svh,142px)/1.08 Anton,Impact,sans-serif;
+ letter-spacing:-.025em;white-space:nowrap;
+}
+.openingTitle span{animation:openingPop .46s cubic-bezier(.2,.85,.32,1.25) both}
+.openingTitle span+span{
+ color:#007e73;font-size:1.24em;animation-delay:.13s;
+ text-shadow:.035em .045em #0d948826;
+}
+.openingTitle:after{
+ content:'';width:52%;height:clamp(5px,.075em,10px);margin-top:.18em;
+ border:2px solid var(--ink);border-radius:20px;background:#2cc6b6;
+ transform-origin:left;animation:load 1s ease-in-out both;
+}
+@keyframes openingPop{
+ from{opacity:0;transform:translateY(.25em) scale(.78)}
+ to{opacity:1;transform:none}
+}
 @keyframes rise{from{transform:perspective(500px) translateY(50px) rotateX(-80deg);opacity:0}}
 @keyframes curtain{to{transform:translateY(-102%)}}
 @keyframes load{from{transform:scaleX(0)}}

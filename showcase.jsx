@@ -9,10 +9,19 @@ export function Logo(){
 export function Opening(){
  const [done,finish]=useState(false)
  useEffect(()=>{
-  const timer=setTimeout(()=>finish(true),1450)
+  const timer=setTimeout(()=>finish(true),1650)
   return ()=>clearTimeout(timer)
  },[])
- return done?null:<div className="opening" aria-hidden="true"><div><Logo/></div></div>
+ if(done) return null
+ return (
+  <div className="opening" aria-hidden="true">
+   <div className="openingLogo"><Logo/></div>
+   <div className="openingTitle">
+    <span>GRAND LAUNCH</span>
+    <span>14TH DEC</span>
+   </div>
+  </div>
+ )
 }
 
 const projects=[
