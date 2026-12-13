@@ -1,0 +1,132 @@
+﻿import React,{useEffect,useRef,useState} from 'react'
+
+export function Logo(){
+ return <img className="wordmark" src="/webnxtlogo.png" width="451" height="126" alt="Webnxt"/>
+}
+
+export function Opening(){
+ const [done,finish]=useState(false)
+ useEffect(()=>{
+  const timer=setTimeout(()=>finish(true),1450)
+  return ()=>clearTimeout(timer)
+ },[])
+ return done?null:<div className="opening" aria-hidden="true"><div><Logo/></div></div>
+}
+
+const projects=[
+ ['sharda','Shree Sharda Events'],['kota','Kota London'],['windsor','Windsor Gate'],
+ ['lit','LIT School'],['manasvi','Manasvi Creation'],['meraki','Meraki']
+]
+export function Work(){
+ const dialog=useRef(null)
+ const [index,setIndex]=useState(0)
+ const [file,title]=projects[index]
+ function step(delta){
+  setIndex(i=>(i+delta+projects.length)%projects.length)
+ }
+ useEffect(()=>{
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries) if(entry.isIntersecting){
+    entry.target.classList.add('shown')
+    observer.unobserve(entry.target)
+   }
+  },{threshold:.08})
+  document.querySelectorAll('.step').forEach(el=>observer.observe(el))
+  return ()=>observer.disconnect()
+ },[])
+ const [grid,setGrid]=useState(false)
+ const drag=useRef(null)
+ const moved=useRef(false)
+ function keys(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault()
+   step(e.key==='ArrowRight'?1:-1)
+  }
+ }
+ function begin(e){
+  moved.current=false
+  drag.current=e.clientX
+  e.currentTarget.setPointerCapture(e.pointerId)
+ }
+ function slide(e){
+  const el=e.currentTarget
+  if(drag.current!==null){
+   if(Math.abs(e.clientX-drag.current)>10)moved.current=true
+   el.style.setProperty('--shift',Math.max(-90,Math.min(90,e.clientX-drag.current))+'px')
+  }else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&e.pointerType==='mouse'){
+   const rect=el.getBoundingClientRect()
+   el.style.setProperty('--yaw',((e.clientX-rect.left)/rect.width-.5)*12+'deg')
+   el.style.setProperty('--pitch',(.5-(e.clientY-rect.top)/rect.height)*10+'deg')
+  }
+ }
+ function end(e){
+  if(drag.current!==null&&e.type==='pointerup'){
+   const delta=e.clientX-drag.current
+   if(Math.abs(delta)>38)step(delta<0?1:-1)
+  }
+  drag.current=null
+  e.currentTarget.removeAttribute('style')
+ }
+ function open(i){
+  setIndex(i)
+  dialog.current.showModal()
+ }
+ return <div className="work" id="work"><section className="wrap">
+  <small>Webnxt portfolio</small>
+  <div className="workHead"><h2>Selected work.</h2>
+   <button className="switch" onClick={()=>setGrid(!grid)}>{grid?'◉  Reel view':'▦  Grid view'}</button>
+  </div>
+  {grid?<div className="gallery">{projects.map(([src,name],i)=>
+   <button className="project shown" key={src} onClick={()=>open(i)}>
+    <div><img src={'/'+src+'.webp'} alt=""/></div>
+    <span>{name}<span aria-hidden="true">↗</span></span>
+   </button>)}</div>:
+   <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}>
+    <div className="stage">
+     {projects.map(([src,name],i)=>{
+      const offset=(i-index+projects.length+3)%projects.length-3
+      const center=offset===0
+      return <button key={src} className="panel" data-offset={offset}
+       aria-label={(center?'Open ':'Show ')+name} tabIndex={center?0:-1} aria-hidden={Math.abs(offset)>1}
+       onPointerDown={begin} onPointerMove={slide} onPointerUp={end} onPointerCancel={end}
+       onPointerLeave={e=>{if(drag.current===null)e.currentTarget.removeAttribute('style')}}
+       onClick={e=>{
+        if(e.detail&&moved.current)return
+        if(center)open(i)
+        else setIndex(i)
+       }}>
+       <img draggable="false" src={'/'+src+'.webp'} alt=""/>
+       {center&&<span aria-hidden="true">↗</span>}
+      </button>
+     })}
+    </div>
+    <div className="controls">
+     <button onClick={()=>step(-1)} aria-label="Previous slide">←</button>
+     <div aria-live="polite"><small>0{index+1} / 0{projects.length}</small><h3 key={file}>{title}</h3></div>
+     <button onClick={()=>step(1)} aria-label="Next slide">→</button>
+    </div>
+    <div className="ticks">{projects.map(([src,name],i)=><button key={src} aria-label={'Select '+name} aria-current={i===index} onClick={()=>setIndex(i)}/>)}</div>
+   </div>}
+  <a className="portfolioLink" href="https://webnxt.co/portfolio">Full portfolio ↗</a>
+  <dialog ref={dialog} aria-label="Project viewer" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
+   onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
+   <div className="viewer">
+    <button aria-label="Close" onClick={()=>dialog.current.close()}>×</button>
+    <img key={file} src={'/'+file+'.webp'} alt={title}/>
+    <div><button aria-label="Previous project" onClick={()=>step(-1)}>←</button>
+     <span aria-live="polite">{title}</span>
+     <button aria-label="Next project" onClick={()=>step(1)}>→</button></div>
+   </div>
+  </dialog>
+ </section></div>
+}
+export function Process(){
+ return <section className="wrap process"><small>Landing page timeline</small><h2>From brief to launch.</h2>
+  <div>{[
+   ['Reserve your spot','Choose a package, confirm the scope on WhatsApp and book with ₹999.'],
+   ['Share your assets','Send your logo, photos, copy and the action you want visitors to take.'],
+   ['Go live','Review your landing page for launch within 48–72 hours of sharing your assets.']
+  ].map(([title,body],i)=><div className="step" key={title}><small>0{i+1}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
+ </section>
+}
+
