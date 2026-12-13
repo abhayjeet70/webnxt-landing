@@ -7,7 +7,7 @@ try {
  for(const width of [1440,800,390,320]){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:width===390?'reduce':'no-preference'})
  page.on('pageerror',e=>console.log(e.message))
- await page.goto(server.resolvedUrls.local[0])
+ await page.goto(server.resolvedUrls.local[0]+'#home')
  await page.waitForSelector('.studio .rendered canvas',{timeout:20000})
  await page.locator('.menu button').click(); await page.locator('#links a').first().click(); await page.waitForSelector('canvas',{timeout:10000})
  await page.evaluate(()=>document.fonts.ready)
@@ -47,13 +47,10 @@ try {
    return name.startsWith('webgl')?null:get.call(this,name,...args)
   }
  })
- await fallback.goto(server.resolvedUrls.local[0])
+ await fallback.goto(server.resolvedUrls.local[0]+'#home')
  await fallback.locator('.panel[data-offset="0"]').click()
  assert.equal(await fallback.locator('dialog[open]').count(),1)
  assert.equal(await fallback.locator('.world.rendered').count(),0)
  assert(await fallback.locator('.studio img').first().isVisible())
  console.log('Fallback passed')
 }finally{await browser.close();server.httpServer.close()}
-
-
-

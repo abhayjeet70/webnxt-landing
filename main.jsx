@@ -5,6 +5,7 @@ import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/nunito-sans'
 import actors from './studio.json'
 import './style.css'
+import Journey from './Journey.jsx'
 import {Logo,Opening,Work,Process} from './showcase.jsx'
 
 const offers = {
@@ -65,7 +66,7 @@ function Header(){
   return ()=>document.removeEventListener('pointerdown',dismiss)
  },[])
  return <header><div className="wrap">
-  <a className="brand" href="#home"><Logo/></a>
+  <a className="brand" href="./"><Logo/></a>
   <a className="btn dark" href={hello}>Let’s talk <span>✦</span></a>
   <div className="menu" ref={menu} onKeyDown={e=>{if(e.key==='Escape'){toggle(false);menu.current.querySelector('button').focus()}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}}>
    <button aria-expanded={open} aria-controls="links" onClick={()=>toggle(!open)}>{open?'Close ×':'Menu ••'}</button>
@@ -91,7 +92,7 @@ function Hero(){
  </main>
 }
 function App(){
- return <><Opening/><Header/><Hero/>
+ return <><Header/><Hero/>
 <aside><div className="wrap">{['Landing pages','Web development','E-commerce','Social media'].map(t=><React.Fragment key={t}><b>✳</b><span>{t}</span></React.Fragment>)}</div></aside>
  <Plans/>
  <Work/>
@@ -105,8 +106,16 @@ function App(){
  <footer><div className="wrap"><a href="https://webnxt.co/"><Logo/></a><a href="mailto:support@webnxt.co">support@webnxt.co</a><a href="tel:+919203285340">+91 92032 85340</a></div></footer>
  </>
 }
-createRoot(document.getElementById('root')).render(<App/>)
-
-
-
-
+function Site(){
+ const [hash,setHash]=useState(location.hash)
+ useEffect(()=>{
+  const change=()=>setHash(location.hash)
+  addEventListener('hashchange',change)
+  return ()=>removeEventListener('hashchange',change)
+ },[])
+ useEffect(()=>{
+  if(hash)document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'})
+ },[hash])
+ return hash?<App/>:<Journey/>
+}
+createRoot(document.getElementById('root')).render(<Site/>)
