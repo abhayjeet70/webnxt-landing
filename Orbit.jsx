@@ -14,6 +14,7 @@ const pieces = [
 ]
 
 export default function Orbit() {
+  const art = matchMedia('(max-width: 790px)').matches ? '/orbit-small.webp' : '/orbit.webp'
   const logo = useRef(null)
   const orbit = useRef(null)
   useEffect(() => {
@@ -39,15 +40,12 @@ export default function Orbit() {
         <div className="orbitBase" />
         <div className="orbitShadow" />
         <svg viewBox="0 0 1536 1024" aria-hidden="true">
-          <defs>
-            <image id="orbitArt" href={matchMedia('(max-width: 790px)').matches ? '/orbit-small.webp' : '/orbit.webp'} preserveAspectRatio="none" width="1536" height="1024" />
-          </defs>
           {pieces.map(([id, path], i) => (
             <g key={id} transform={`translate(0 ${-(lift[id] || 0)})`}>
               <g className="orbitPiece" style={{ '--delay': -i * .71 + 's', '--period': 4 + i % 4 * .53 + 's' }}>
                 <clipPath id={'cut-' + id}><path d={path} /></clipPath>
                 <g clipPath={'url(#cut-' + id + ')'}>
-                  <use href="#orbitArt" />
+                  <image href={art} width="1536" height="1024" preserveAspectRatio="none" />
                 </g>
               </g>
             </g>
