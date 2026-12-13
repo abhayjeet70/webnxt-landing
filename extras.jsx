@@ -73,7 +73,7 @@ const WHY_POINTS = [
   {
     image: "/meraki.webp",
     title: 'Launch pricing, honestly',
-    body: '30% off selected opening packages for the 14 December grand launch. We confirm the exact discounted price with you on WhatsApp — no hidden tiers.'
+    body: '30% off everything for the 14 December grand launch. We confirm the exact discounted price with you on WhatsApp — no hidden tiers.'
   },
   {
     image: "/lit.webp",
@@ -257,7 +257,7 @@ export function OffersSection() {
         </div>
 
         <div className="cards offersBoostCards" key={category} aria-live="polite">
-          {offers[category].map(([name, price, detail]) => {
+          {offers[category].map(([name, price, detail, addon]) => {
             const sale = money((price * 7) / 10)
             const wa = chat(
               `Hi Webnxt! I'm interested in ${name} at ${sale} with the 30% opening discount. How do I book?`
@@ -266,6 +266,7 @@ export function OffersSection() {
               <article key={name} className="offersBoostCard">
                 <h3><InnerTitle>{name}</InnerTitle></h3>
                 <p>{detail}</p>
+                {addon && <div className="offerAddon"><b>Add-on included</b> {addon}</div>}
                 <div className="price offersBoostPrice">
                   {sale} <del>{money(price)}</del>
                 </div>
@@ -538,8 +539,8 @@ export function ContactBand() {
 export function CinematicFooter() {
   const launchMsg =
     launchLabel() === 'GRAND LAUNCH TODAY'
-      ? 'Grand launch is live — 30% opening offers on selected packages.'
-      : '14 December grand launch — 30% off selected packages. Enquire to confirm your price.'
+      ? 'Grand launch is live — 30% off everything.'
+      : '14 December grand launch — 30% off everything. Enquire to confirm your price.'
 
   const nav = [
     { href: '#offers', label: 'Packages' },

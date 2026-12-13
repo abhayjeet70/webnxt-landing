@@ -6,16 +6,16 @@ export const offers = {
   Websites: [
     ['Basic website', 20000, 'Five pages and one month of support. Hosting is separate.'],
     ['Standard website', 27000, 'Unlimited pages, hosting and a year of support.'],
-    ['Advanced website', 30000, '3D visuals, an admin panel and database, plus hosting and a year of support.']
+    ['Advanced website', 50000, '3D visuals, an admin panel and database, plus hosting and a year of 24/7 support.', 'SalesNxt trial']
   ],
   'E-commerce': [
-    ['E-commerce Pro', 25000, 'Launch with up to 10 products, an admin panel and a year of support.'],
+    ['E-commerce Pro', 30000, 'Launch with up to 10 products, an admin panel and a year of support.'],
     ['E-commerce Max', 40000, 'Manage up to 100 products with an admin panel and a year of dedicated support.']
   ],
   'Social media': [
     ['Social Basic', 15000, 'Four posts a week across Instagram, Facebook and LinkedIn.'],
     ['Social Standard', 25000, 'Five posts a week with social management, video editing and graphic design.'],
-    ['Social Advanced', 40000, 'Add creative direction and a dedicated shoot to your social content plan.']
+    ['Social Advanced', 50000, 'Add creative direction and a dedicated shoot to your social content plan.']
   ]
 }
 
@@ -50,7 +50,7 @@ export const services = [
     label: 'E-commerce',
     blurb: 'Online stores with admin panels, product catalogues and dedicated support for your launch.',
     image: '/manasvi.webp',
-    offer: 'From ₹17,500 with 30% off'
+    offer: 'From ₹21,000 with 30% off'
   },
   {
     id: 'social',
@@ -84,11 +84,11 @@ export const services = [
 export const faqs = [
   [
     'What is the Webnxt grand launch offer?',
-    'Webnxt’s grand opening offer is 30% off selected landing pages, websites, e-commerce and social media packages. Starting prices begin at ₹5,600 after discount.'
+    'Webnxt’s grand opening offer is 30% off everything: landing pages, websites, e-commerce and social media. Starting prices begin at ₹5,600 after discount.'
   ],
   [
     'Which services are included in the 30% discount?',
-    'The discount applies to the listed Landing pages, Websites, E-commerce and Social media packages on this page. Confirm the exact scope and opening price on WhatsApp before you book.'
+    'Everything. All Webnxt services are 30% off, including every landing page, website, e-commerce and social media package on this page. We’ll confirm your scope and opening price on WhatsApp before you book.'
   ],
   [
     'When does the launch offer begin?',
@@ -100,7 +100,7 @@ export const faqs = [
   ],
   [
     'What is included in the website development packages?',
-    'Basic includes five pages and one month of support (hosting separate). Standard includes unlimited pages, hosting and a year of support. Advanced adds 3D visuals, an admin panel and database, plus hosting and a year of support.'
+    'Basic includes five pages and one month of support (hosting separate). Standard includes unlimited pages, hosting and a year of support. Advanced adds 3D visuals, an admin panel and database, plus hosting, a year of 24/7 support and a trial of SalesNxt.'
   ],
   [
     'Does Webnxt develop e-commerce websites?',
@@ -128,7 +128,7 @@ export const faqs = [
   ],
   [
     'Is support included?',
-    'Landing pages include one year of dedicated support. Basic websites include one month. Standard and advanced websites and both store packages include one year.'
+    'Landing pages include one year of dedicated support. Basic websites include one month. Standard and advanced websites and both store packages include one year, with 24/7 support on Advanced websites.'
   ],
   [
     'How can I contact the Webnxt team?',

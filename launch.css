@@ -1122,6 +1122,15 @@ main.hero .heroBg {
   flex: 1;
 }
 
+.offerAddon {
+  margin-top: 1rem;
+  padding: 10px 14px;
+  border: 2px dashed var(--launch-ink);
+  border-radius: 12px;
+}
+
+.offerAddon b {color:#035c52}
+
 .offersBoostPrice {
   font-size: clamp(32px, 4vw, 46px);
   margin: 1.1rem 0;
