@@ -1,0 +1,69 @@
+﻿*{box-sizing:border-box}
+:root{--ink:#0a2121;--green:#007f70;font-family:'Manrope Variable',sans-serif;color:var(--ink);scroll-behavior:smooth}
+.wrap{width:min(87%,1280px);margin:auto}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;font-weight:700;transition:.25s}
+a:hover,summary:hover{color:var(--green)}
+.intro{background:radial-gradient(ellipse 52% 74% at 79% 61%,#a6efdb,transparent 78%),linear-gradient(110deg,#fbfcf8,#e7f6f3);overflow:hidden}
+header,nav,main,.actions,.brand,.btn,aside div,footer div,small{display:flex;align-items:center}
+header,aside div,footer div{justify-content:space-between}
+header{height:94px;border-bottom:1px solid #10373020;font-size:15px}
+.brand{font-size:28px;letter-spacing:-1.6px;font-weight:850;gap:7px}
+nav{gap:40px}
+.btn{display:inline-flex;justify-content:center;gap:22px;background:var(--green);color:white;border-radius:50px;padding:18px 28px;font-weight:750}
+.btn span{font:22px/1 Arial}
+.dark,aside,footer{background:var(--ink);color:white}
+.dark{padding:13px 23px}
+.btn:hover{background:#07564d;color:white;transform:translateY(-3px)}
+main{position:relative;min-height:clamp(580px,47vw,750px)}
+.copy{position:relative;z-index:1;padding:74px 0;width:53%;animation:enter .8s both}
+small{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.8px;color:var(--green);gap:13px}
+i{width:9px;height:9px;border-radius:50%;background:#009d80;box-shadow:0 0 0 5px #0ca98721;margin-left:5px}
+h1,h2,h3{letter-spacing:-.07em;line-height:1;margin:0}
+h1{font-size:clamp(74px,8.6vw,128px);margin:26px 0;font-weight:800}
+em{font-style:normal;color:var(--green)}
+p{color:#455d5b;font-size:18px;line-height:1.65;max-width:490px;font-weight:500}
+.actions{gap:30px;margin-top:36px}
+.link{font-size:15px;border-bottom:1px solid;padding:5px 0}
+.art{position:absolute;width:55%;height:100%;right:-5%;top:0;display:grid;place-items:center}
+.art:before{content:'';position:absolute;width:68%;bottom:4%;height:9%;background:radial-gradient(ellipse,#00413950,transparent 68%);filter:blur(9px)}
+.art canvas{position:absolute;top:0;left:0}
+strong{font-size:30vw;color:var(--green)}
+.art:has(canvas) strong{display:none}
+aside div{height:84px;font-size:clamp(16px,1.6vw,23px);font-weight:600;letter-spacing:-.04em}
+b{color:#67dfbf;font:34px Arial}
+section{padding:90px 0}
+h2{font-size:clamp(40px,5vw,72px);margin:18px 0 36px}
+.tabs,.cards{display:flex;gap:12px;flex-wrap:wrap}
+button{padding:13px 22px;background:white;border:1px solid #cddbd7;border-radius:40px}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+.cards{margin-top:30px;gap:22px}
+article{flex:1 1 280px;padding:34px;border-radius:24px;background:#eff7f4;display:flex;flex-direction:column;animation:enter .5s both}
+article p{flex:1;font-size:16px}
+h3{font-size:27px;letter-spacing:-1px}
+.price{font-size:38px;font-weight:800;letter-spacing:-2px;margin:20px 0}
+del{font-size:18px;color:#607470;letter-spacing:0}
+#faq,details{border-top:1px solid #d5e2df}
+summary{cursor:pointer;font-size:20px;font-weight:700;list-style:none;padding:24px 0;display:flex;justify-content:space-between}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+details p{max-width:740px;margin-top:0}
+footer div{padding:36px 0;gap:16px;flex-wrap:wrap}
+footer a:hover{color:#72ebd3}
+@keyframes enter{from{opacity:0;transform:perspective(800px) rotateX(-8deg) translateY(18px)}}
+@media(max-width:960px){
+nav{gap:15px}.actions{gap:14px}.btn{padding:14px 18px;gap:10px}.copy{width:56%}.copy p{max-width:93%}}
+@media(max-width:790px){
+header{height:74px}nav{display:none}.brand{font-size:23px}.brand img{width:32px}
+main{display:block}.copy{width:100%;padding:48px 0 0}
+small{font-size:11px;letter-spacing:1.3px}
+h1{font-size:min(15.7vw,88px);margin:21px 0}
+.copy p,p{font-size:16px;max-width:100%}
+.art{position:relative;width:110%;right:5%;height:min(86vw,430px)}
+.actions{margin-top:24px;flex-wrap:wrap;gap:18px}
+.link,.btn{font-size:14px}.dark{padding:10px 17px}
+aside div{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 9px;height:100px;font-size:14px}
+b{font-size:22px}section{padding:58px 0}article{padding:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font-size:14px;padding:12px 5px}
+summary{font-size:17px;gap:12px}footer div{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
