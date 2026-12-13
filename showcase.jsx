@@ -1,5 +1,6 @@
 import { Draw, InnerTitle } from './components/ui/draw'
-﻿import World from './World.jsx'
+﻿import { work } from './data.js'
+import World from './World.jsx'
 import React,{useEffect,useRef,useState} from 'react'
 
 export function Logo(){
@@ -24,15 +25,17 @@ export function Opening(){
  )
 }
 
-const projects=[
- ['sharda','Shree Sharda Events'],['kota','Kota London'],['windsor','Windsor Gate'],
- ['lit','LIT School'],['manasvi','Manasvi Creation'],['meraki','Meraki']
-]
+const categories=Object.keys(work)
+const reels=Object.fromEntries(categories.map(name=>[name,work[name].slice(0,6)]))
 export function Work(){
  const dialog=useRef(null)
  const workRef=useRef(null)
  const [index,setIndex]=useState(0)
+ const [category,setCategory]=useState('Websites')
+ const [grid,setGrid]=useState(false)
+ const projects=(grid?work:reels)[category]
  const [file,title]=projects[index]
+ const half=projects.length>>1
  const [paused,setPaused]=useState(false)
  function step(delta){
   setIndex(i=>(i+delta+projects.length)%projects.length)
@@ -56,8 +59,7 @@ export function Work(){
   io.observe(root)
   const id=setInterval(()=>{if(visible) setIndex(i=>(i+1)%projects.length)},3800)
   return ()=>{clearInterval(id);io.disconnect()}
- },[paused])
- const [grid,setGrid]=useState(false)
+ },[paused,projects])
  const drag=useRef(null)
  const moved=useRef(false)
  function keys(e){
@@ -97,18 +99,21 @@ export function Work(){
  return <div className="work" id="work" ref={workRef}><section className="wrap">
   <small>Webnxt portfolio</small>
   <div className="workHead"><h2><Draw>Selected work.</Draw></h2>
-   <button className="switch" onClick={()=>setGrid(!grid)}>{grid?'◉  Reel view':'▦  Grid view'}</button>
+   <button className="switch" onClick={()=>{setGrid(!grid);setIndex(0)}}>{grid?'◉  Reel view':'▦  View all '+work[category].length}</button>
+  </div>
+  <div className="workTabs" role="group" aria-label="Project categories">
+   {categories.map(name=><button key={name} aria-pressed={name===category} onClick={()=>{setCategory(name);setIndex(0)}}>{name}</button>)}
   </div>
   {grid?<div className="gallery">{projects.map(([src,name],i)=>
    <button className="project shown" key={src} onClick={()=>open(i)}>
-    <div><img src={'/'+src+'.webp'} alt=""/></div>
+    <div><img src={'/'+src+'.webp'} alt="" loading="lazy" decoding="async"/></div>
     <span>{name}<span aria-hidden="true">↗</span></span>
    </button>)}</div>:
    <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}
     onPointerEnter={()=>setPaused(true)} onPointerLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}}>
-    <div className="stage"><World projects={projects} index={index}/>
+    <div className="stage"><World key={category} projects={projects} index={index}/>
      {projects.map(([src,name],i)=>{
-      const offset=(i-index+projects.length+3)%projects.length-3
+      const offset=(i-index+projects.length+half)%projects.length-half
       const center=offset===0
       return <button key={src} className="panel" data-offset={offset}
        aria-label={(center?'Open ':'Show ')+name} tabIndex={center?0:-1} aria-hidden={Math.abs(offset)>1}

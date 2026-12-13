@@ -1,3 +1,4 @@
+import { OfferText } from './Glitter.jsx'
 import { SlideUpText } from './components/ui/slide-up-text'
 import { Draw, InnerTitle } from './components/ui/draw'
 import gsap from 'gsap'
@@ -17,8 +18,8 @@ const services = [
     label: 'Landing pages',
     blurb:
       'Campaign pages built to convert — clear story, sharp visuals, one decisive call to action.',
-    image: '/sharda.webp',
-    detailImage: '/windsor.webp',
+    image: '/work/landing/puravankara-provident-kiadb.webp',
+    detailImage: '/work/landing/poulomi-estates.webp',
     offer: '30% grand opening on landing packages',
     ctaHref: '#offers',
     ctaLabel: 'View landing offers'
@@ -30,8 +31,8 @@ const services = [
     title: 'Website Development',
     label: 'Websites',
     blurb: 'Multi-page sites with hosting options, support windows and room to grow with your brand.',
-    image: '/kota.webp',
-    detailImage: '/manasvi.webp',
+    image: '/work/websites/sanctuary-architects.webp',
+    detailImage: '/work/websites/queens-restaurant.webp',
     offer: '30% off — from ₹14,000 after discount',
     ctaHref: '#offers',
     ctaLabel: 'Explore website plans'
@@ -44,8 +45,8 @@ const services = [
     label: 'E-commerce',
     blurb:
       'Online stores with admin panels, product catalogues and dedicated support for your launch.',
-    image: '/manasvi.webp',
-    detailImage: '/lit.webp',
+    image: '/work/ecommerce/tatvah-luxe.webp',
+    detailImage: '/work/ecommerce/anvaya-art.webp',
     offer: '30% opening discount on store packages',
     ctaHref: '#offers',
     ctaLabel: 'See store packages'
@@ -57,8 +58,8 @@ const services = [
     title: 'Social Media',
     label: 'Social media',
     blurb: 'Content calendars, design and management across Instagram, Facebook and LinkedIn.',
-    image: '/meraki.webp',
-    detailImage: '/sharda.webp',
+    image: '/work/social/sav-zaman-dubai.webp',
+    detailImage: '/work/social/sav-zaman-uk.webp',
     offer: '30% off social management tiers',
     ctaHref: '#offers',
     ctaLabel: 'Pick a social plan'
@@ -70,8 +71,8 @@ const services = [
     title: 'Digital Marketing',
     label: 'Digital marketing',
     blurb: 'Campaign creative, search-ready pages and growth assets that connect your brand to buyers.',
-    image: '/windsor.webp',
-    detailImage: '/kota.webp',
+    image: '/work/websites/aura-energy.webp',
+    detailImage: '/work/websites/lejeune-medspa.webp',
     offer: 'Bundle with launch pricing — ask on WhatsApp',
     ctaHref: WA,
     ctaLabel: 'Chat about campaigns'
@@ -83,8 +84,8 @@ const services = [
     title: 'Branding & Creative',
     label: 'Branding',
     blurb: 'Visual identity, graphics and creative direction woven into every Webnxt delivery.',
-    image: '/sharda.webp',
-    detailImage: '/meraki.webp',
+    image: '/work/branding/meraki.webp',
+    detailImage: '/work/ecommerce/fransco-skincare.webp',
     offer: 'Creative included across opening packages',
     ctaHref: WA,
     ctaLabel: 'Talk creative scope'
@@ -264,7 +265,7 @@ export function SpiralServices() {
                         <span className="spiralCardNum">{s.num}</span>
                         <h3 className="spiralCardTitle">{s === current ? <SlideUpText split="characters" stagger={.022}>{s.title}</SlideUpText> : s.title}</h3>
                         <p className="spiralCardBlurb">{s.blurb}</p>
-                        <p className="spiralCardOffer">{s.offer}</p>
+                        <p className="spiralCardOffer"><OfferText>{s.offer}</OfferText></p>
                         <a
                           className="spiralCardCta"
                           href={
@@ -290,7 +291,7 @@ export function SpiralServices() {
                       <span className="spiralCardNum">{s.num}</span>
                       <h3 className="spiralCardTitle"><InnerTitle>{s.title}</InnerTitle></h3>
                       <p className="spiralCardBlurb">{s.blurb}</p>
-                      <p className="spiralCardOffer">{s.offer}</p>
+                      <p className="spiralCardOffer"><OfferText>{s.offer}</OfferText></p>
                       <a
                         className="spiralCardCta"
                         href={

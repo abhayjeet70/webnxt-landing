@@ -31,7 +31,6 @@ export const services = [
     title: 'Landing Pages',
     label: 'Landing pages',
     blurb: 'Campaign pages built to convert — clear story, sharp visuals, one decisive call to action.',
-    image: '/sharda.webp',
     offer: 'From ₹5,600 with 30% off'
   },
   {
@@ -40,7 +39,6 @@ export const services = [
     title: 'Website Development',
     label: 'Websites',
     blurb: 'Multi-page sites with hosting options, support windows and room to grow with your brand.',
-    image: '/kota.webp',
     offer: 'From ₹14,000 with 30% off'
   },
   {
@@ -49,7 +47,6 @@ export const services = [
     title: 'E-commerce',
     label: 'E-commerce',
     blurb: 'Online stores with admin panels, product catalogues and dedicated support for your launch.',
-    image: '/manasvi.webp',
     offer: 'From ₹21,000 with 30% off'
   },
   {
@@ -58,7 +55,6 @@ export const services = [
     title: 'Social Media',
     label: 'Social media',
     blurb: 'Content calendars, design and management across Instagram, Facebook and LinkedIn.',
-    image: '/meraki.webp',
     offer: 'From ₹10,500 with 30% off'
   },
   {
@@ -67,7 +63,6 @@ export const services = [
     title: 'Digital Marketing',
     label: 'Digital marketing',
     blurb: 'Campaign creative, search-ready pages and growth assets that connect your brand to buyers.',
-    image: '/windsor.webp',
     offer: 'Ask about launch bundles'
   },
   {
@@ -76,10 +71,67 @@ export const services = [
     title: 'Branding & Creative',
     label: 'Branding',
     blurb: 'Visual identity, graphics and creative direction woven into every Webnxt delivery.',
-    image: '/sharda.webp',
     offer: 'Included across social packages'
   }
 ]
+
+// Files live in public/work/<category>. The first six of each category appear in the reel.
+export const work = {
+  'Landing pages': [
+    ['work/landing/puravankara-provident-kiadb', 'Puravankara Provident KIADB'],
+    ['work/landing/poulomi-estates', 'Poulomi Estates'],
+    ['work/landing/adani-shantigram', 'Adani Realty Shantigram']
+  ],
+  'Websites': [
+    ['work/websites/sanctuary-architects', 'Sanctuary Architects'],
+    ['work/websites/sharda', 'Shree Sharda Events'],
+    ['work/websites/homes-of-sanctuary', 'Homes of Sanctuary'],
+    ['work/websites/windsor', 'Windsor Gate'],
+    ['work/websites/queens-restaurant', 'Queen’s Restaurant'],
+    ['work/websites/aura-energy', 'Aura Energy'],
+    ['work/websites/dream-luxury-holidays', 'Dream Luxury Holidays'],
+    ['work/websites/skywings-studio', 'Skywings Studio'],
+    ['work/websites/arch-foundry', 'Arch Foundry'],
+    ['work/websites/lejeune-medspa', 'Lejeune Medspa'],
+    ['work/websites/designofiy', 'Designofiy'],
+    ['work/websites/saxena-tatke', 'Saxena & Tatke'],
+    ['work/websites/tutornet-solutions', 'Tutornet Solutions'],
+    ['work/websites/the-tiffin-adda', 'The Tiffin Adda'],
+    ['work/websites/maidhive', 'Maidhive'],
+    ['work/websites/hazar-creative-events', 'Hazar Creative Events'],
+    ['work/websites/sav-zaman-properties', 'Sav Zaman Properties'],
+    ['work/websites/manasvi', 'Manasvi Creation'],
+    ['work/websites/rni-infra', 'RNI Infra'],
+    ['work/websites/truestar', 'TrueStar Real Estate'],
+    ['work/websites/truestar-dubai', 'TrueStar Dubai'],
+    ['work/websites/the-realty-investments', 'The Realty Investments'],
+    ['work/websites/lavish-real-estate', 'Lavish Real Estate'],
+    ['work/websites/royals-property', 'Royals Property'],
+    ['work/websites/florence-homes', 'Florence Homes'],
+    ['work/websites/golden-brix', 'Golden Brix Properties'],
+    ['work/websites/homeambit', 'HomeAmbit'],
+    ['work/websites/propraise-realtors', 'Propraise Realtors'],
+    ['work/websites/shubham-properties', 'Shubham Properties'],
+    ['work/websites/sunita-real-estate', 'Sunita Real Estate']
+  ],
+  'E-commerce': [
+    ['work/ecommerce/tatvah-luxe', 'Tatvah Luxe'],
+    ['work/ecommerce/anvaya-art', 'Anvaya Art'],
+    ['work/ecommerce/fransco-skincare', 'Fransco Skincare'],
+    ['work/ecommerce/zenvedaa', 'ZenVedaa'],
+    ['work/ecommerce/the-corp-store', 'The Corp Store'],
+    ['work/ecommerce/artbeatify', 'Artbeatify']
+  ],
+  'CRM & software': [
+    ['work/crm/salesnxt', 'SalesNxt'],
+    ['work/crm/dinenxt', 'DineNxt']
+  ],
+  'Branding': [
+    ['work/branding/meraki', 'Meraki Blends'],
+    ['work/branding/kota', 'Kota London'],
+    ['work/branding/lit', 'LIT School']
+  ]
+}
 
 export const faqs = [
   [

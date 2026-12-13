@@ -87,7 +87,7 @@ function buildOffice(scene,texture){
  const wall=group(stage,-4.79,0,.5)
  wall.rotation.y=Math.PI/2
  box(wall,ink,0,2.73,0,5.8,2.9,.14,.07)
- screen(wall,'windsor.webp',0,2.73,.08,5.55,2.67)
+ screen(wall,'work/websites/windsor.webp',0,2.73,.08,5.55,2.67)
  box(wall,pine,0,.56,.32,5.85,1,.7,.08)
  for(let j=-2;j<=2;j++){
   box(wall,0x57c9b6,j*1.14,.57,.69,1.1,.91,.05)
@@ -134,9 +134,9 @@ function buildOffice(scene,texture){
   }
   if(shirt===gold)oval(head,hair,0,.77,.18,.2)
  }
- worker(-1.45,-1.5,gold,0xc77d56,ink,'sharda.webp',0)
- worker(1.48,-1.5,ink,0xf0b085,0x542e26,'kota.webp',0)
- worker(-.38,1.55,pine,0xa56142,ink,'manasvi.webp',Math.PI)
+ worker(-1.45,-1.5,gold,0xc77d56,ink,'work/websites/sharda.webp',0)
+ worker(1.48,-1.5,ink,0xf0b085,0x542e26,'work/websites/golden-brix.webp',0)
+ worker(-.38,1.55,pine,0xa56142,ink,'work/websites/manasvi.webp',Math.PI)
  const table=group(stage,3.74,0,1.85)
  drum(table,pine,0,.56,0,.16,1)
  drum(table,pine,0,.14,0,.56,.14)
@@ -255,7 +255,7 @@ export function mountWorld(el,files,index,studioProgress){
    if(aspect){
     const ratio=map.image.width/map.image.height
     map.repeat.set(Math.min(1,aspect/ratio),Math.min(1,ratio/aspect))
-    map.offset.set((1-map.repeat.x)/2,(1-map.repeat.y)/2)
+    map.offset.set((1-map.repeat.x)/2,(1-map.repeat.y)*.8)
    }
    pending--
    if(!pending){ready=true;start()}

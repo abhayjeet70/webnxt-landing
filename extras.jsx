@@ -1,3 +1,4 @@
+import { Glitter, OfferText } from './Glitter.jsx'
 import { Draw, InnerTitle } from './components/ui/draw'
 ﻿import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -8,10 +9,10 @@ import { Logo } from './showcase.jsx'
 gsap.registerPlugin(ScrollTrigger)
 
 const PROJECT_PAIRS = {
-  'Landing pages': ['windsor', 'sharda'],
-  Websites: ['manasvi', 'windsor'],
-  'E-commerce': ['sharda', 'manasvi'],
-  'Social media': ['meraki', 'kota']
+  'Landing pages': ['landing/puravankara-provident-kiadb', 'landing/poulomi-estates'],
+  Websites: ['websites/sanctuary-architects', 'websites/windsor'],
+  'E-commerce': ['ecommerce/tatvah-luxe', 'ecommerce/anvaya-art'],
+  'Social media': ['social/sav-zaman-uk', 'social/sav-zaman-dubai']
 }
 
 function OfferPreview({ category }) {
@@ -21,19 +22,19 @@ function OfferPreview({ category }) {
   return (
     <div className="offerPreview">
       <div className="offerPrints" key={category}>
-        <img className="offerBack" src={'/' + back + '.webp'} alt="" loading="lazy" decoding="async" />
+        <img className="offerBack" src={'/work/' + back + '.webp'} alt="" loading="lazy" decoding="async" />
         <div className="offerBrowser">
           <div className="offerChrome"><i aria-hidden="true" />{category}</div>
-          <img src={'/' + front + '.webp'} alt="" loading="lazy" decoding="async" />
+          <img src={'/work/' + front + '.webp'} alt="" loading="lazy" decoding="async" />
         </div>
       </div>
       <Sculpture />
       <div className="offerTicket" aria-live="polite" aria-atomic="true">
         <div>
           <span>{category} from</span>
-          <strong>{money(sale)}</strong> <del>{money(price)}</del>
+          <strong><Glitter>{money(sale)}</Glitter></strong> <del>{money(price)}</del>
         </div>
-        <span className="offerSaving">Save <b>{money(price - sale)}</b></span>
+        <span className="offerSaving">Save <b><Glitter>{money(price - sale)}</Glitter></b></span>
       </div>
     </div>
   )
@@ -56,27 +57,27 @@ const PROCESS_STEPS = [
 
 const WHY_POINTS = [
   {
-    image: "/manasvi.webp",
+    image: "/work/websites/homes-of-sanctuary.webp",
     title: 'Craft you can see',
     body: 'Every delivery is designed in-house — from campaign landings to 3D pages and stores. Browse the portfolio reel before you book; the work speaks first.'
   },
   {
-    image: "/windsor.webp",
+    image: "/work/ecommerce/tatvah-luxe.webp",
     title: 'Packages, not guesswork',
     body: 'Scope, support windows and starting prices are listed up front. No vague “custom quotes only” — you know what you are buying before the ₹999 advance.'
   },
   {
-    image: "/sharda.webp",
+    image: "/work/websites/dream-luxury-holidays.webp",
     title: 'WhatsApp-first booking',
     body: 'Enquire with a prefilled message, confirm details with a human, then pay the booking advance when you are ready. No opaque checkout flows.'
   },
   {
-    image: "/meraki.webp",
+    image: "/work/websites/queens-restaurant.webp",
     title: 'Launch pricing, honestly',
     body: '30% off everything for the 14 December grand launch. We confirm the exact discounted price with you on WhatsApp — no hidden tiers.'
   },
   {
-    image: "/lit.webp",
+    image: "/work/landing/poulomi-estates.webp",
     title: 'Built to go live',
     body: 'Landing pages target 48–72 hours once assets land. Larger sites agree timelines before booking so you are not left wondering when you ship.'
   }
@@ -137,7 +138,7 @@ function MarqueeTrack({ ariaHidden }) {
     <MotionDiv className="marqueeTrack" aria-hidden={ariaHidden || undefined}>
       {items.map((text, i) => (
         <span key={`${text}-${i}`} className="marqueeItem">
-          {text}
+          <OfferText>{text}</OfferText>
           <span className="marqueeSep" aria-hidden="true">
             ✦
           </span>
@@ -232,9 +233,9 @@ export function OffersSection() {
             <small>Opening offers</small>
             <div className="offersBoostBurst" ref={burstRef}>
               <p className="offersBoostPercent" aria-label="30 percent off">
-                <Draw>30% OFF</Draw>
+                <Glitter large><Draw>30% OFF</Draw></Glitter>
               </p>
-              <p className="offersBoostSub">{subline}</p>
+              <p className="offersBoostSub"><OfferText>{subline}</OfferText></p>
             </div>
             <h2 className="offersBoostTitle"><Draw>Pick your package.</Draw></h2>
           </header>
@@ -268,7 +269,7 @@ export function OffersSection() {
                 <p>{detail}</p>
                 {addon && <div className="offerAddon"><b>Add-on included</b> {addon}</div>}
                 <div className="price offersBoostPrice">
-                  {sale} <del>{money(price)}</del>
+                  <Glitter>{sale}</Glitter> <del>{money(price)}</del>
                 </div>
                 <a className="btn" href={wa}>
                   Enquire on WhatsApp <span aria-hidden="true">↗</span>
@@ -338,8 +339,8 @@ export function WhySection() {
   return (
     <section className="whySection" ref={sectionRef} aria-labelledby="why-heading">
       <div className="whyBg" aria-hidden="true">
-        <img src="/sharda.webp" alt="" loading="lazy" />
-        <img src="/meraki.webp" alt="" loading="lazy" />
+        <img src="/work/websites/sharda.webp" alt="" loading="lazy" />
+        <img src="/work/websites/aura-energy.webp" alt="" loading="lazy" />
         <div className="whyBgGrain" />
       </div>
       <div className="wrap whyInner">
@@ -450,7 +451,7 @@ export function ProcessSection() {
           >
             <small>0{i + 1}</small>
             <h3><InnerTitle>{title}</InnerTitle></h3>
-            <p>{body}</p>
+            <p><OfferText>{body}</OfferText></p>
             <a className="processStepLink" href={i === 0 ? '#offers' : hello}>
               {i === 0 ? 'Pick a package →' : i === 1 ? 'WhatsApp assets →' : 'Talk launch →'}
             </a>
@@ -491,8 +492,8 @@ export function FaqSection() {
       <h2 id="faq-heading"><Draw>Common questions.</Draw></h2>
       {faqs.map(([q, a]) => (
         <details key={q}>
-          <summary>{q}</summary>
-          <p>{a}</p>
+          <summary><span><OfferText>{q}</OfferText></span></summary>
+          <p><OfferText>{a}</OfferText></p>
         </details>
       ))}
     </section>
@@ -513,7 +514,7 @@ export function ContactBand() {
         <div className="contactBandCopy">
           <p className="contactBandEyebrow">{dateLine}</p>
           <h2 id="contact-band-heading">
-            <Draw>Lock in</Draw> <em><Draw delay={.16}>30% off</Draw></em> <Draw delay={.32}>before you build.</Draw>
+            <Draw>Lock in</Draw> <em><Glitter large><Draw delay={.16}>30% off</Draw></Glitter></em> <Draw delay={.32}>before you build.</Draw>
           </h2>
           <p className="contactBandLead">
             Send a WhatsApp message or email — we confirm scope and opening price before your ₹999
@@ -567,7 +568,7 @@ export function CinematicFooter() {
             <Logo />
           </a>
           <p className="cinematicFooterTagline"><Draw>LET&apos;S CREATE WHAT&apos;S NEXT.</Draw></p>
-          <p className="cinematicFooterLaunch">{launchMsg}</p>
+          <p className="cinematicFooterLaunch"><OfferText>{launchMsg}</OfferText></p>
         </div>
 
         <nav className="cinematicFooterNav" aria-label="Footer">

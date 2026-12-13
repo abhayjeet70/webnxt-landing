@@ -1,3 +1,4 @@
+import { OfferText } from './Glitter.jsx'
 import { Draw, InnerTitle } from './components/ui/draw'
 import React, { useEffect, useRef, useCallback, useState } from 'react'
 import gsap from 'gsap'
@@ -192,7 +193,7 @@ export function StudioSection() {
               From campaign landing pages and multi-page websites to e-commerce launches and always-on
               social — we build the full stack your brand needs to go live. Our{' '}
               <strong>grand launch</strong> opens <strong>14 December</strong> with{' '}
-              <strong>30% off</strong> everything so you can move faster for less.
+              <strong><OfferText>30% off</OfferText></strong> everything so you can move faster for less.
             </p>
             <p>
               Digital marketing creative, brand-forward design, and development sit under one roof —
@@ -207,7 +208,7 @@ export function StudioSection() {
                 <div className="studioServiceText">
                   <h3 className="studioServiceTitle underlineAccent"><InnerTitle>{s.title}</InnerTitle></h3>
                   <p className="studioServiceLine">{s.blurb}</p>
-                  <p className="studioServiceOffer">{s.offer}</p>
+                  <p className="studioServiceOffer"><OfferText>{s.offer}</OfferText></p>
                 </div>
               </li>
             ))}

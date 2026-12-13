@@ -2195,7 +2195,7 @@ main.hero h1.heroHeadline {
   background:#69e7d7;
   box-shadow:1.7cqw 0 #95efe3,3.4cqw 0 white;
 }
-.offerBrowser img {display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
+.offerBrowser img {display:block;width:100%;aspect-ratio:1.85;object-fit:cover;object-position:50% 15%}
 .offerPreview .offersBoostArt {
   pointer-events:none;
   width:28%;
@@ -2256,3 +2256,30 @@ main.hero h1.heroHeadline {
 }
 
 .launchOrbit[data-paused] :is(.orbitPiece,.orbitWord,.orbitShadow) {animation-play-state:paused}
+
+.discountGlitter {position:relative;display:inline-block}
+.discountGlitter > .glitterStars {
+  position:absolute;inset:0;pointer-events:none;
+  filter:drop-shadow(0 0 .025em #00867c) drop-shadow(0 0 .06em #fff);
+}
+.discountGlitter i {
+  position:absolute;width:.22em;aspect-ratio:1;background:white;
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+.discountGlitter i:first-child {left:-5%;top:12%;--delay:0s}
+.discountGlitter i:nth-child(2) {left:26%;bottom:7%;width:.14em;--delay:.6s}
+.discountGlitter i:nth-child(3) {left:48%;top:18%;width:.12em;--delay:1.1s}
+.discountGlitter i:nth-child(4) {right:-5%;top:3%;width:.28em;--delay:1.45s}
+.discountGlitter i:nth-child(5) {right:9%;bottom:12%;width:.16em;--delay:2.2s}
+@media (prefers-reduced-motion:no-preference) {
+  .discountGlitter i {animation:discountTwinkle 3.4s ease-in-out calc(2s + var(--delay)) infinite backwards}
+}
+@keyframes discountTwinkle {
+  0%, 36%, 100% {opacity:0;transform:scale(.15) rotate(-35deg)}
+  15% {opacity:1;transform:scale(1) rotate(0deg)}
+  35% {opacity:0;transform:scale(.15) rotate(35deg)}
+}
+
+.compactGlitter .glitterStars {filter:drop-shadow(0 0 1px #00867c)}
+.compactGlitter i:first-child {width:.36em;left:auto;right:-.19em;top:-.05em;--delay:.4s}
+.compactGlitter i:nth-child(2) {width:.28em;left:-.12em;bottom:0;--delay:1.9s}
