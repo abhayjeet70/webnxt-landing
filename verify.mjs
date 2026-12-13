@@ -3,54 +3,51 @@ import { preview } from 'vite'
 import assert from 'node:assert/strict'
 const server=await preview({preview:{host:'127.0.0.1'}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
-try {
+try{
  for(const width of [1440,800,390,320]){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:width===390?'reduce':'no-preference'})
- page.on('pageerror',e=>console.log(e.message))
- await page.goto(server.resolvedUrls.local[0]+'#home')
- await page.waitForSelector('.studio .rendered canvas',{timeout:20000})
- await page.locator('.menu button').click(); await page.locator('#links a').first().click(); await page.waitForSelector('canvas',{timeout:10000})
- await page.evaluate(()=>document.fonts.ready)
- assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
- for(const [i,count] of [2,3,2,3].entries()){
- await page.locator('.tabs button').nth(i).click()
- const links=await page.locator('article a').evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.href)))
- assert.equal(links.length,count)
- assert(links.every(l=>l.includes('wa.me/919203285340')&&l.includes('₹')))
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ if(width===320)await page.addInitScript(()=>{
+  const get=HTMLCanvasElement.prototype.getContext
+  HTMLCanvasElement.prototype.getContext=function(name,...args){return name.startsWith('webgl')?null:get.call(this,name,...args)}
+ })
+ await page.goto(server.resolvedUrls.local[0])
+ assert.match(await page.locator('h1').innerText(),/30%/)
+ if(width>=800)await page.waitForSelector('.metal canvas')
+ await page.locator('.actions a').first().click()
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('.brand')).opacity>.98)
+ for(const [i,n] of [2,3,2,3].entries()){
+  await page.locator('.tabs button').nth(i).click()
+  const links=await page.locator('article a').evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.href)))
+  assert.equal(links.length,n)
+  assert(links.every(l=>l.includes('wa.me/919203285340')&&l.includes('₹')))
  }
- await page.locator('summary').first().click()
- assert.equal(await page.locator('details[open]').count(),1)
+ await page.evaluate(()=>document.querySelector('#work').scrollIntoView({behavior:'instant'}))
+ await page.waitForTimeout(800)
+ if(width!==390){
+  await page.evaluate(()=>scrollBy({top:670,behavior:'instant'}))
+  await page.waitForTimeout(800)
+  assert.notEqual(await page.locator('.controls h3').innerText(),'Shree Sharda Events')
+ }
+ const title=await page.locator('.controls h3').innerText()
  await page.locator('.controls button').last().click()
- await page.waitForSelector('.stage .rendered canvas',{timeout:20000})
- assert.equal(await page.locator('.controls h3').innerText().then(t=>t.toLowerCase()),'kota london')
- await page.keyboard.press('ArrowLeft')
- await page.locator('.panel[data-offset="0"]').click()
- assert.equal(await page.locator('.viewer img').getAttribute('alt'),'Shree Sharda Events')
+ assert.notEqual(await page.locator('.controls h3').innerText(),title)
+ await page.waitForTimeout(750)
+ await page.locator('.panel[data-current=true]').click()
+ assert.equal(await page.locator('dialog[open]').count(),1)
  await page.keyboard.press('Escape')
  await page.locator('.switch').click()
- assert.equal(await page.locator('.project').count(),6)
+ assert.equal(await page.locator('.project').count(),12)
  await page.locator('.project').first().click()
  await page.keyboard.press('ArrowRight')
  assert.equal(await page.locator('.viewer img').getAttribute('alt'),'Kota London')
  await page.keyboard.press('Escape')
- assert.equal(await page.locator('dialog[open]').count(),0)
- await page.locator('.project').last().scrollIntoViewIfNeeded()
- await page.waitForFunction(()=>Array.from(document.images).every(img=>img.naturalWidth>0),null,{timeout:5000})
- assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await page.locator('summary').first().click()
+ assert.equal(await page.locator('details[open]').count(),1)
+ assert(await page.evaluate(()=>Array.from(document.images).every(img=>img.naturalWidth>0)&&document.documentElement.scrollWidth<=innerWidth))
+ assert.deepEqual(errors,[])
  console.log(width,'passed')
  await page.close()
  }
- const fallback=await browser.newPage()
- await fallback.addInitScript(()=>{
-  const get=HTMLCanvasElement.prototype.getContext
-  HTMLCanvasElement.prototype.getContext=function(name,...args){
-   return name.startsWith('webgl')?null:get.call(this,name,...args)
-  }
- })
- await fallback.goto(server.resolvedUrls.local[0]+'#home')
- await fallback.locator('.panel[data-offset="0"]').click()
- assert.equal(await fallback.locator('dialog[open]').count(),1)
- assert.equal(await fallback.locator('.world.rendered').count(),0)
- assert(await fallback.locator('.studio img').first().isVisible())
- console.log('Fallback passed')
 }finally{await browser.close();server.httpServer.close()}

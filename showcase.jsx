@@ -1,122 +1,105 @@
-﻿import World from './World.jsx'
-import React,{useEffect,useRef,useState} from 'react'
+﻿import React,{useEffect,useRef,useState} from 'react'
 
 export function Logo(){
  return <img className="wordmark" src="/webnxtlogo.png" width="451" height="126" alt="Webnxt"/>
 }
 
-export function Opening(){
- const [done,finish]=useState(false)
- useEffect(()=>{
-  const timer=setTimeout(()=>finish(true),1450)
-  return ()=>clearTimeout(timer)
- },[])
- return done?null:<div className="opening" aria-hidden="true"><div><Logo/></div></div>
-}
-
 const projects=[
  ['sharda','Shree Sharda Events'],['kota','Kota London'],['windsor','Windsor Gate'],
- ['lit','LIT School'],['manasvi','Manasvi Creation'],['meraki','Meraki']
+ ['hazar','Hazar Creative Events'],['manasvi','Manasvi Creation'],['poulomi','Poulomi Estates'],
+ ['sunita','Sunita Real Estate'],['meraki','Meraki'],['adani','Adani Shantigram'],
+ ['homeambit','HomeAmbit'],['lit','LIT School'],['propraise','PropRaise Realtors']
 ]
+const count=projects.length
+const wrap=i=>(i%count+count)%count
 export function Work(){
- const dialog=useRef(null)
- const [index,setIndex]=useState(0)
+ const [index,setIndex]=useState(0),[grid,setGrid]=useState(false)
+ const dialog=useRef(),section=useRef(),track=useRef(),progress=useRef(0),offset=useRef(0)
+ const gesture=useRef(null)
  const [file,title]=projects[index]
- function step(delta){
-  setIndex(i=>(i+delta+projects.length)%projects.length)
+ function position(value){
+  progress.current=value
+  setIndex(wrap(Math.round(value)))
+  const cards=track.current?.children
+  if(!cards)return
+  Array.from(cards).forEach((card,i)=>{
+   const distance=wrap(i-value+count/2)-count/2
+   const angle=distance*1.08
+   const x=Math.sin(angle)*102,depth=Math.cos(angle)
+   const front=Math.abs(distance)<.5
+   card.style.transform='translate3d('+x+'%,'+(distance*41)+'%,'+((depth-1)*Math.min(340,innerWidth*.27))+'px) rotateY('+(-Math.sin(angle)*39)+'deg) rotateZ('+(-Math.sin(angle)*5)+'deg)'
+   card.style.opacity=Math.max(0,1-Math.abs(distance)*.36)
+   card.style.zIndex=10-Math.round(Math.abs(distance)*2)
+   card.tabIndex=front?0:-1
+   card.style.pointerEvents=Math.abs(distance)<1.6?'auto':'none'
+  })
  }
  useEffect(()=>{
+  if(grid)return
+  const el=section.current
+  let previous=null
+  function scroll(){
+   if(dialog.current?.open)return
+   const rect=el.getBoundingClientRect()
+   const length=rect.height-innerHeight
+   const value=length>0?Math.min(1,Math.max(0,-rect.top/length))*(count-1):0
+   if(previous===null)offset.current=index-value
+   if(previous!==value)position(value+offset.current)
+   previous=value
+  }
+  scroll();addEventListener('scroll',scroll);addEventListener('resize',scroll)
+  return ()=>{removeEventListener('scroll',scroll);removeEventListener('resize',scroll)}
+ },[grid])
+ function shift(delta){
+  const next=Math.round(progress.current)+delta
+  offset.current+=next-progress.current;position(next)
+ }
+ function open(i){setIndex(i);dialog.current.showModal()}
+ const step=delta=>setIndex(i=>wrap(i+delta))
+ useEffect(()=>{
   const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries) if(entry.isIntersecting){
-    entry.target.classList.add('shown')
-    observer.unobserve(entry.target)
-   }
-  },{threshold:.08})
+   for(const entry of entries)if(entry.isIntersecting)entry.target.classList.add('shown')
+  })
   document.querySelectorAll('.step').forEach(el=>observer.observe(el))
   return ()=>observer.disconnect()
  },[])
- const [grid,setGrid]=useState(false)
- const drag=useRef(null)
- const moved=useRef(false)
- function keys(e){
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-   e.preventDefault()
-   step(e.key==='ArrowRight'?1:-1)
-  }
- }
- function begin(e){
-  moved.current=false
-  drag.current=e.clientX
-  e.currentTarget.setPointerCapture(e.pointerId)
- }
- function slide(e){
-  const el=e.currentTarget
-  if(drag.current!==null){
-   if(Math.abs(e.clientX-drag.current)>10)moved.current=true
-   el.style.setProperty('--shift',Math.max(-90,Math.min(90,e.clientX-drag.current))+'px')
-  }else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&e.pointerType==='mouse'){
-   const rect=el.getBoundingClientRect()
-   el.style.setProperty('--yaw',((e.clientX-rect.left)/rect.width-.5)*12+'deg')
-   el.style.setProperty('--pitch',(.5-(e.clientY-rect.top)/rect.height)*10+'deg')
-  }
- }
- function end(e){
-  if(drag.current!==null&&e.type==='pointerup'){
-   const delta=e.clientX-drag.current
-   if(Math.abs(delta)>38)step(delta<0?1:-1)
-  }
-  drag.current=null
-  e.currentTarget.removeAttribute('style')
- }
- function open(i){
-  setIndex(i)
-  dialog.current.showModal()
- }
- return <div className="work" id="work"><section className="wrap">
-  <small>Webnxt portfolio</small>
-  <div className="workHead"><h2>Selected work.</h2>
-   <button className="switch" onClick={()=>setGrid(!grid)}>{grid?'◉  Reel view':'▦  Grid view'}</button>
+ return <div className={'work '+(grid?'flat':'')} id="work" ref={section}>
+ <section className="wrap">
+ <div className="workHead"><h2>Our work.</h2><button className="switch" onClick={()=>{
+  setGrid(!grid);requestAnimationFrame(()=>section.current.scrollIntoView({behavior:'instant',block:'start'}))
+ }}>{grid?'Spiral view':'Grid view'}</button></div>
+ {grid?<div className="gallery">{projects.map(([src,name],i)=>
+ <button className="project" key={src} onClick={()=>open(i)}><img src={'/'+src+'.webp'} alt=""/><span>{name} ↗</span></button>)}</div>:
+ <div className="reel" onKeyDown={e=>{if(e.key==='ArrowRight')shift(1);if(e.key==='ArrowLeft')shift(-1)}}>
+  <div className="stage" ref={track} onPointerDown={e=>gesture.current=e.clientX}
+    onPointerUp={e=>{
+     if(gesture.current===null)return
+     const dx=e.clientX-gesture.current
+     gesture.current=null
+     if(Math.abs(dx)>35){shift(dx<0?1:-1);gesture.current='moved'}
+    }}>
+  {projects.map(([src,name],i)=><button key={src} className="panel" data-current={index===i}
+   aria-label={name} onClick={e=>{
+    if(e.detail&&gesture.current==='moved')return
+    open(i)
+   }}>
+    <img src={'/'+src+'.webp'} draggable="false" alt=""/>
+    <span>↗</span>
+  </button>)}
   </div>
-  {grid?<div className="gallery">{projects.map(([src,name],i)=>
-   <button className="project shown" key={src} onClick={()=>open(i)}>
-    <div><img src={'/'+src+'.webp'} alt=""/></div>
-    <span>{name}<span aria-hidden="true">↗</span></span>
-   </button>)}</div>:
-   <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}>
-    <div className="stage"><World projects={projects} index={index}/>
-     {projects.map(([src,name],i)=>{
-      const offset=(i-index+projects.length+3)%projects.length-3
-      const center=offset===0
-      return <button key={src} className="panel" data-offset={offset}
-       aria-label={(center?'Open ':'Show ')+name} tabIndex={center?0:-1} aria-hidden={Math.abs(offset)>1}
-       onPointerDown={begin} onPointerMove={slide} onPointerUp={end} onPointerCancel={end}
-       onPointerLeave={e=>{if(drag.current===null)e.currentTarget.removeAttribute('style')}}
-       onClick={e=>{
-        if(e.detail&&moved.current)return
-        if(center)open(i)
-        else setIndex(i)
-       }}>
-       <img draggable="false" src={'/'+src+'.webp'} alt=""/>
-       {center&&<span aria-hidden="true">↗</span>}
-      </button>
-     })}
-    </div>
-    <div className="controls">
-     <button onClick={()=>step(-1)} aria-label="Previous slide">←</button>
-     <div aria-live="polite"><small>0{index+1} / 0{projects.length}</small><h3 key={file}>{title}</h3></div>
-     <button onClick={()=>step(1)} aria-label="Next slide">→</button>
-    </div>
-    <div className="ticks">{projects.map(([src,name],i)=><button key={src} aria-label={'Select '+name} aria-current={i===index} onClick={()=>setIndex(i)}/>)}</div>
-   </div>}
-  <a className="portfolioLink" href="https://webnxt.co/portfolio">Full portfolio ↗</a>
-  <dialog ref={dialog} aria-label="Project viewer" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
+  <div className="controls"><button aria-label="Previous project" onClick={()=>shift(-1)}>←</button>
+   <div aria-live="polite"><small>{String(index+1).padStart(2,'0')} / {count}</small><h3>{title}</h3></div>
+   <button aria-label="Next project" onClick={()=>shift(1)}>→</button></div>
+ </div>}
+ <a className="portfolioLink" href="https://webnxt.co/portfolio">Full portfolio ↗</a>
+ <dialog ref={dialog} aria-label="Project viewer" onClose={()=>{if(!grid)shift(wrap(index-Math.round(progress.current)+6)-6)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
    onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
    <div className="viewer">
     <button aria-label="Close" onClick={()=>dialog.current.close()}>×</button>
     <img key={file} src={'/'+file+'.webp'} alt={title}/>
-    <div><button aria-label="Previous project" onClick={()=>step(-1)}>←</button>
+    <div><button aria-label="Previous image" onClick={()=>step(-1)}>←</button>
      <span aria-live="polite">{title}</span>
-     <button aria-label="Next project" onClick={()=>step(1)}>→</button></div>
+     <button aria-label="Next image" onClick={()=>step(1)}>→</button></div>
    </div>
   </dialog>
  </section></div>
@@ -130,5 +113,3 @@ export function Process(){
   ].map(([title,body],i)=><div className="step" key={title}><small>0{i+1}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
  </section>
 }
-
-
