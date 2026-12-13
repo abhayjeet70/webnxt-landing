@@ -1,9 +1,5 @@
-﻿# Webnxt | The Next Era
+# Webnxt grand opening
 
-One Vite and React launch page. Run npm ci, then npm run dev. Use npm run build for production and serve dist/ at the domain root. Run node verify.mjs with Chrome installed after building. QA captures go to qa/.
+Frontend restored from 7aa1aa8. Run npm ci and npm run dev. Use npm run build for production and node verify.mjs with Chrome installed for responsive and fallback checks.
 
-The commercial source is config.mjs. The grand launch is 14 December 2026, midnight IST. Status changes automatically. No offer expiry is configured in the existing terms. Package links open WhatsApp with a draft for the exact package and price. No message or payment is sent automatically.
-
-The hero is a dynamically imported React Three Fiber sculpture with an SVG fallback. Navigation and scrolling are native. GSAP ScrollTrigger coordinates the date, promotional type and service imagery. The two motion WebPs illustrate a concept campaign. The twelve project images are existing Webnxt portfolio assets.
-
-Anchors include #launch, #offers, #packages, #services, #work, #faq and #contact.
+Package data and WhatsApp enquiries live in main.jsx. The studio and project reel use World.jsx and world.js with local image fallbacks. The percentage sculpture uses art.js. Portfolio projects are in showcase.jsx.
