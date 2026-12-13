@@ -3,7 +3,7 @@
 .wrap{width:min(92%,1400px);margin:auto}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;font-weight:800;transition:.25s}
 a:hover,summary:hover{color:var(--green)}
-.siteHeader{position:fixed;top:0;width:100%;z-index:8;background:#f7fefdba;backdrop-filter:blur(16px)}
+.siteHeader{position:fixed;top:0;width:100%;z-index:8;background:#f7fefdf5}
 .siteHeader .wrap,footer div,aside div,.tabs,.btn,.brand{display:flex;align-items:center;gap:12px}
 .siteHeader .wrap{height:76px}
 .brand{margin-right:auto}

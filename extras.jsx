@@ -167,15 +167,18 @@ export function LaunchMarquee() {
       x: () => -half(),
       duration: () => Math.max(22, half() / 52),
       ease: 'none',
-      repeat: -1
+      repeat: -1, paused: true
     })
+    const visibility = new IntersectionObserver(([entry]) => tween.paused(!entry.isIntersecting))
+    visibility.observe(rail.parentElement)
     const onResize = () => {
       gsap.set(rail, { x: 0 })
-      tween.invalidate().restart()
+      tween.invalidate().progress(0)
     }
     window.addEventListener('resize', onResize)
     return () => {
       window.removeEventListener('resize', onResize)
+      visibility.disconnect()
       tween.kill()
     }
   }, [motionOk])
@@ -295,23 +298,25 @@ export function WhySection() {
     }
 
     const cards = [...stack.querySelectorAll('.whyCard')]
+    let selected = -1
     const layout = progress => {
       const n = cards.length
       const idx = Math.min(n - 1, Math.max(0, Math.round(progress * (n - 1))))
-      setActive(idx)
+      if (selected !== idx) {
+        selected = idx
+        setActive(idx)
+      }
       cards.forEach((card, i) => {
         const delta = i - progress * (n - 1)
         const abs = Math.abs(delta)
-        gsap.set(card, {
-          y: delta * 28,
-          x: delta * 10,
-          rotationY: delta * -6,
-          scale: 1 - abs * 0.06,
-          opacity: abs > 1.6 ? 0 : 1 - abs * 0.28,
-          zIndex: Math.round(40 - abs * 10),
-          transformPerspective: 900,
-          force3D: true
-        })
+        const style = card.style
+        if (abs > 1.6) {
+          style.opacity = '0'
+          return
+        }
+        style.transform = `perspective(900px) translate3d(${delta * 10}px, ${delta * 28}px, 0) rotateY(${delta * -6}deg) scale(${1 - abs * .06})`
+        style.opacity = String(1 - abs * .28)
+        style.zIndex = String(Math.round(40 - abs * 10))
       })
     }
 
@@ -404,7 +409,7 @@ export function ProcessSection() {
       scrub: 0.55,
       onUpdate: self => {
         const p = self.progress
-        line.style.setProperty('--process-fill', `${p * 100}%`)
+        line.style.transform = 'scaleX(' + p + ')'
         setFilled(Math.min(stepCount, Math.floor(p * stepCount + 0.001) + (p > 0.02 ? 1 : 0)))
       }
     })
@@ -417,8 +422,8 @@ export function ProcessSection() {
       <h2 id="process-heading"><Draw>From brief to launch.</Draw></h2>
 
       <div className="processMilestones" aria-hidden="true">
-        <div className="processBoostConnector" ref={lineRef}>
-          <span className="processBoostConnectorFill" />
+        <div className="processBoostConnector">
+          <span className="processBoostConnectorFill" ref={lineRef} />
         </div>
         {PROCESS_STEPS.map((_, i) => (
           <a

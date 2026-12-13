@@ -240,7 +240,6 @@ export function mountWorld(el,files,index,studioProgress){
  renderer.shadowMap.needsUpdate=true
  let visible=false,disposed=false,ready=false,frame=0,prev=0,time=0,failed=false
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const compact=matchMedia('(max-width: 790px)')
  const loader=new T.TextureLoader()
  const textures=[]
  let pending=0
@@ -279,7 +278,7 @@ export function mountWorld(el,files,index,studioProgress){
  function render(now){
   frame=0
   if(disposed||!visible||!ready||failed)return
-  if(compact.matches && !motion.matches && now-prev<32){start();return}
+  if(!motion.matches && now-prev<32){start();return}
   const dt=Math.min(.08,(now-prev)/1000)
   prev=now
   const reduced=motion.matches
@@ -295,7 +294,7 @@ export function mountWorld(el,files,index,studioProgress){
   }
   world.draw(time,x,y,scroll,dt,reduced,drag)
   renderer.render(scene,world.camera)
-  el.classList.add('rendered')
+  if(!el.classList.contains('rendered'))el.classList.add('rendered')
   if(!reduced)start()
  }
  function start(){

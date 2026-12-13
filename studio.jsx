@@ -38,26 +38,38 @@ export function StudioSection() {
       }, {
         clipPath: 'inset(50% 8% 50% 8% round 24px)', paused: true, ease: 'power2.inOut'
       })
-      const syncStudio = () => {
-        // Use layout offsets so a row's pop animation cannot change its trigger.
-        const top = section.getBoundingClientRect().top
+      const world = frame.querySelector('.world')
+      let offsets, start, end, height, selected
+      const syncStudio = self => {
+        if (!offsets) return
+        // ScrollTrigger already tracks the grid's position relative to the viewport.
+        const top = innerHeight - self.progress * (self.end - self.start)
         const line = focusLine() - top
-        const active = rows.filter(row => row.offsetTop <= line).length
-        setActiveHotspot(STUDIO_SERVICES[Math.max(0, active - 1)].id)
-        const start = innerHeight * .65 - grid.offsetTop
-        const end = focusLine() - rows.at(-1).offsetTop - rows.at(-1).offsetHeight / 2
+        let active = 0
+        while (active + 1 < offsets.length && offsets[active + 1] <= line) active++
+        if (selected !== active) {
+          selected = active
+          setActiveHotspot(STUDIO_SERVICES[active].id)
+        }
         progress.current = gsap.utils.clamp(0, 1, (start - top) / (start - end))
-        const bottom = grid.getBoundingClientRect().bottom / innerHeight
+        const bottom = (top + height) / innerHeight
         const closing = gsap.utils.clamp(0, 1, ((mobile() ? .71 : .8) - bottom) / .4)
         closeFrame.progress(closing)
-        frame.inert = closing > .8
+        if (frame.inert !== (closing > .8)) frame.inert = closing > .8
+        if (world?.classList.contains('rendered')) return
         frame.style.setProperty('--room-scale', .83 + .29 * progress.current)
       }
       ScrollTrigger.create({
         trigger: grid, start: 'top bottom', end: 'bottom top',
-        onUpdate: syncStudio, onRefresh: syncStudio
+        onUpdate: syncStudio,
+        onRefresh: self => {
+          offsets = rows.map(row => row.offsetTop - grid.offsetTop)
+          height = grid.offsetHeight
+          start = innerHeight * .65
+          end = focusLine() - offsets.at(-1) - rows.at(-1).offsetHeight / 2
+          syncStudio(self)
+        }
       })
-      syncStudio()
       rows.forEach(row => {
         gsap.fromTo(row, { opacity: 0, y: 38, scale: .9 }, {
           opacity: 1, y: 0, scale: 1, duration: .64,

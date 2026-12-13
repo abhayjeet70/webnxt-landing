@@ -1237,7 +1237,6 @@ main.hero .heroBg {
   border-radius: 24px;
   background: #fffffff2;
   box-shadow: 6px 6px 0 #0f172a22;
-  backdrop-filter: blur(8px);
   backface-visibility: hidden;
 }
 
@@ -1294,16 +1293,18 @@ main.hero .heroBg {
   border-radius: 4px;
   pointer-events: none;
   z-index: 0;
-  --process-fill: 0%;
+
 }
 
 .processBoostConnectorFill {
   display: block;
   height: 100%;
-  width: var(--process-fill);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--launch-green), var(--launch-blue));
   border-radius: 4px;
-  transition: width 0.12s linear;
+  transition: transform 0.12s linear;
 }
 
 .processDot {
@@ -1806,7 +1807,7 @@ html.theme-dark body {
   background: #060f1c;
 }
 html.theme-dark .siteHeader {
-  background: #060f1cbb;
+  background: #060f1cf5;
 }
 html.theme-dark .siteHeader .wordmark {
   filter: invert(1);
