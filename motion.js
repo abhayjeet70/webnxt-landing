@@ -24,7 +24,7 @@ export function mountSectionReveals(root = document) {
     }
 
     // Animate content inside pinned sections so their scroll measurements stay stable.
-    root.querySelectorAll('.studioVisual, .spiralLayout, .offersBoostHead, .workHead, .whyInner, .processMilestones, .faqBoost, .contactBand, .cinematicFooter').forEach(el => {
+    root.querySelectorAll('.spiralLayout, .offersBoostHead, .workHead, .whyInner, .processMilestones, .faqBoost, .contactBand, .cinematicFooter').forEach(el => {
       gsap.from(el, {
         scrollTrigger: {
           trigger: el, start: 'top 99%', end: 'top 68%', scrub: .35

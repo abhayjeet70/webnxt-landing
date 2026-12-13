@@ -7,11 +7,36 @@ import { Logo } from './showcase.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const CATEGORY_BG = {
-  'Landing pages': '/sharda.webp',
-  Websites: '/kota.webp',
-  'E-commerce': '/manasvi.webp',
-  'Social media': '/meraki.webp'
+const PROJECT_PAIRS = {
+  'Landing pages': ['windsor', 'sharda'],
+  Websites: ['manasvi', 'windsor'],
+  'E-commerce': ['sharda', 'manasvi'],
+  'Social media': ['meraki', 'kota']
+}
+
+function OfferPreview({ category }) {
+  const [front, back] = PROJECT_PAIRS[category]
+  const price = Math.min(...offers[category].map(plan => plan[1]))
+  const sale = price * 7 / 10
+  return (
+    <div className="offerPreview">
+      <div className="offerPrints" key={category}>
+        <img className="offerBack" src={'/' + back + '.webp'} alt="" loading="lazy" decoding="async" />
+        <div className="offerBrowser">
+          <div className="offerChrome"><i aria-hidden="true" />{category}</div>
+          <img src={'/' + front + '.webp'} alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <Sculpture />
+      <div className="offerTicket" aria-live="polite" aria-atomic="true">
+        <div>
+          <span>{category} from</span>
+          <strong>{money(sale)}</strong> <del>{money(price)}</del>
+        </div>
+        <span className="offerSaving">Save <b>{money(price - sale)}</b></span>
+      </div>
+    </div>
+  )
 }
 
 const PROCESS_STEPS = [
@@ -75,6 +100,7 @@ function useMotionOk() {
 function Sculpture() {
   const ref = useRef()
   useEffect(() => {
+    if (matchMedia('(max-width: 790px), (prefers-reduced-motion: reduce)').matches) return
     let cleanup
     let active = true
     const observer = new IntersectionObserver(([entry]) => {
@@ -171,7 +197,6 @@ export function OffersSection() {
   const sectionRef = useRef(null)
   const burstRef = useRef(null)
   const motionOk = useMotionOk()
-  const bg = CATEGORY_BG[category] ?? '/sharda.webp'
   const subline =
     launchLabel() === 'GRAND LAUNCH TODAY'
       ? 'GRAND LAUNCH TODAY — 30% OFF'
@@ -192,44 +217,26 @@ export function OffersSection() {
         duration: 0.85,
         ease: 'back.out(1.4)'
       })
-      gsap.from('.offersBoostCard', {
-        scrollTrigger: {
-          trigger: '.offersBoostCards',
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 36,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.55,
-        ease: 'power3.out'
-      })
     }, section)
     return () => ctx.revert()
-  }, [motionOk, category])
+  }, [motionOk])
 
   return (
     <section id="offers" className="offersBoost" ref={sectionRef}>
-      <Sculpture />
-      <div
-        className="offersBoostBg"
-        aria-hidden="true"
-        style={{ '--offers-bg': `url(${bg})` }}
-        key={category}
-      />
-      <div className="offersBoostVeil" aria-hidden="true" />
-
       <div className="wrap offersBoostInner">
-        <header className="offersBoostHead">
-          <small>Opening offers</small>
-          <div className="offersBoostBurst" ref={burstRef}>
-            <p className="offersBoostPercent" aria-label="30 percent off">
-              <Draw>30% OFF</Draw>
-            </p>
-            <p className="offersBoostSub">{subline}</p>
-          </div>
-          <h2 className="offersBoostTitle"><Draw>Pick your package.</Draw></h2>
-        </header>
+        <div className="offerIntro">
+          <header className="offersBoostHead">
+            <small>Opening offers</small>
+            <div className="offersBoostBurst" ref={burstRef}>
+              <p className="offersBoostPercent" aria-label="30 percent off">
+                <Draw>30% OFF</Draw>
+              </p>
+              <p className="offersBoostSub">{subline}</p>
+            </div>
+            <h2 className="offersBoostTitle"><Draw>Pick your package.</Draw></h2>
+          </header>
+          <OfferPreview category={category} />
+        </div>
 
         <div className="tabs offersBoostTabs" role="tablist" aria-label="Offer categories">
           {Object.keys(offers).map(k => (

@@ -15,23 +15,32 @@ const pieces = [
 
 export default function Orbit() {
   const logo = useRef(null)
+  const orbit = useRef(null)
   useEffect(() => {
     let dispose
     const host = logo.current
+    const scene = orbit.current
+    const visibility = new IntersectionObserver(([entry]) => {
+      scene.toggleAttribute('data-paused', !entry.isIntersecting)
+    })
+    visibility.observe(scene)
     import('./logo3d.js').then(({ mountLogo3D }) => {
       if (host.isConnected) dispose = mountLogo3D(host)
     }).catch(error => console.warn('Using illustrated logo', error))
-    return () => dispose?.()
+    return () => {
+      visibility.disconnect()
+      dispose?.()
+    }
   }, [])
   return (
-    <div className="launchOrbit" role="img" aria-label="Webnxt website development, social media, digital marketing and e-commerce">
+    <div ref={orbit} className="launchOrbit" role="img" aria-label="Webnxt website development, social media, digital marketing and e-commerce">
       <div className="orbitStage">
         <div className="orbitRing" />
         <div className="orbitBase" />
         <div className="orbitShadow" />
         <svg viewBox="0 0 1536 1024" aria-hidden="true">
           <defs>
-            <image id="orbitArt" href="/orbit.png" width="1536" height="1024" />
+            <image id="orbitArt" href={matchMedia('(max-width: 790px)').matches ? '/orbit-small.webp' : '/orbit.webp'} preserveAspectRatio="none" width="1536" height="1024" />
           </defs>
           {pieces.map(([id, path], i) => (
             <g key={id} transform={`translate(0 ${-(lift[id] || 0)})`}>

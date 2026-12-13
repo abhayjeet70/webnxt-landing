@@ -153,7 +153,12 @@ function buildOffice(scene,texture){
   drum(stage,0xffebb0,x,3.375,-1.24,.43,.045)
  }
  return {camera,draw(t,x,y,scroll){
-  const angle=.78+x*.12+scroll*.54
+  const zoom=1+scroll*.17
+  if(Math.abs(camera.zoom-zoom)>.0001){
+   camera.zoom=zoom
+   camera.updateProjectionMatrix()
+  }
+  const angle=.78+x*.12+scroll*.46
   camera.position.set(Math.sin(angle)*18,13+y*3,Math.cos(angle)*18)
   camera.lookAt(0,2.08,0)
   heads.forEach((h,i)=>{h.rotation.y=Math.sin(t*.8+i*2)*.26;h.rotation.x=Math.sin(t*1.8+i)*.08})
@@ -222,20 +227,20 @@ function buildReel(scene,texture,files,index){
  }}
 }
 
-export function mountWorld(el,files,index){
+export function mountWorld(el,files,index,studioProgress){
  const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})
  const canvas=renderer.domElement
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))
  const scene=new T.Scene()
  const office=!files
- const studio=office && el.closest('.studioSectionGrid')
- let orbit=0
+ let orbit=-1
  renderer.shadowMap.enabled=office
  renderer.shadowMap.type=T.PCFShadowMap
  renderer.shadowMap.autoUpdate=false
  renderer.shadowMap.needsUpdate=true
  let visible=false,disposed=false,ready=false,frame=0,prev=0,time=0,failed=false
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const compact=matchMedia('(max-width: 790px)')
  const loader=new T.TextureLoader()
  const textures=[]
  let pending=0
@@ -274,21 +279,16 @@ export function mountWorld(el,files,index){
  function render(now){
   frame=0
   if(disposed||!visible||!ready||failed)return
+  if(compact.matches && !motion.matches && now-prev<32){start();return}
   const dt=Math.min(.08,(now-prev)/1000)
   prev=now
   const reduced=motion.matches
   time+=reduced?0:dt
   x=reduced?0:T.MathUtils.damp(x,tx,5,dt)
   y=reduced?0:T.MathUtils.damp(y,ty,5,dt)
-  // The canvas sticks in place. Track the grid that keeps scrolling behind it.
   let scroll=0
-  if(studio && !reduced){
-   const stacked=matchMedia('(max-width: 790px)').matches
-   const rect=(stacked?el:studio).getBoundingClientRect()
-   const start=innerHeight*.8
-   const travel=stacked ? start+rect.height*.45 : start+rect.height-el.clientHeight-92
-   const progress=clamp((start-rect.top)/Math.max(1,travel),0,1)
-   orbit=T.MathUtils.damp(orbit,progress*2-1,7,dt)
+  if(office && studioProgress && !reduced){
+   orbit=T.MathUtils.damp(orbit,studioProgress.current*2-1,7,dt)
    scroll=orbit
   }else if(!office && !reduced){
    scroll=clamp(-el.getBoundingClientRect().top/el.clientHeight,0,1)

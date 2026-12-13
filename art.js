@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 export function mount(el){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
- renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-3,3,3,-3,.1,40)
  camera.position.z=12
  const group=new T.Group()
@@ -45,7 +45,10 @@ export function mount(el){
  let x=0,y=0,visible=true
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  function point(e){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}
+ let lastFrame=0
  function draw(ms=0){
+  if(ms && ms-lastFrame<32)return
+  lastFrame=ms
   const t=motion.matches?0:ms*.001
   group.rotation.set(.2+Math.sin(t)*.075+(t?y*.28:0),-.32+Math.sin(t*.75)*.14+(t?x*.42:0),-.12)
   group.position.y=Math.sin(t*1.3)*.09

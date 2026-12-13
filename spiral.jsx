@@ -114,21 +114,22 @@ function useImmersive() {
   return immersive
 }
 
-function layoutHelix(cards, progress, width) {
-  const position = progress * (cards.length - 1)
+function layoutHelix(cards, position, width) {
   cards.forEach((card, i) => {
     const offset = i - position
     const angle = offset * Math.PI / 2
     const depth = Math.cos(angle)
-    card.inert = i !== Math.round(position)
+    if (offset === 0) {
+      gsap.set(card, { clearProps: "transform", opacity: 1, zIndex: 190 })
+      return
+    }
     gsap.set(card, {
-      xPercent: -50, yPercent: -50,
-      x: Math.sin(angle) * width * .36,
+      x: Math.sin(angle) * width * .415,
       y: offset * 16,
       z: (depth - 1) * 270,
       rotationY: -Math.sin(angle) * 24,
       scale: .82 + depth * .18,
-      opacity: Math.min(1, Math.max(0, 1.5 - Math.abs(offset))),
+      opacity: Math.min(1, Math.max(0, (1.5 - Math.abs(offset)) * 1.55)),
       zIndex: Math.round(100 + depth * 90)
     })
   })
@@ -166,9 +167,25 @@ export function SpiralServices() {
     if (!immersive) return
     const helix = helixRef.current
     const cards = [...helix.children]
+    // Settle on an integer position even when scrolling stops between services.
+    const playhead = { position: 0 }
+    let selected = -1
+    let width = helix.clientWidth
+    const draw = () => layoutHelix(cards, playhead.position, width)
     const render = self => {
-      layoutHelix(cards, self.progress, helix.clientWidth)
-      setIndex(Math.round(self.progress * (cards.length - 1)))
+      const next = Math.round(self.progress * (cards.length - 1))
+      if (next === selected) return
+      const first = selected === -1
+      selected = next
+      setIndex(next)
+      cards.forEach((card, i) => {
+        card.inert = i !== next
+        card.dataset.side = i < next ? 'left' : i > next ? 'right' : 'center'
+      })
+      gsap.to(playhead, {
+        position: next, duration: first ? 0 : .48, ease: 'power2.out',
+        overwrite: true, onUpdate: draw
+      })
     }
     const st = ScrollTrigger.create({
       trigger: sectionRef.current,
@@ -176,11 +193,16 @@ export function SpiralServices() {
       end: () => '+=' + innerHeight * 2.8,
       pin: pinRef.current,
       onUpdate: render,
-      onRefresh: render
+      onRefresh: self => {
+        width = helix.clientWidth
+        render(self)
+        draw()
+      }
     })
     trigger.current = st
     render(st)
     return () => {
+      gsap.killTweensOf(playhead)
       trigger.current = null
       st.kill()
     }
