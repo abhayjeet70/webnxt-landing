@@ -1,4 +1,5 @@
-﻿import React,{useEffect,useRef,useState} from 'react'
+﻿import World from './World.jsx'
+import React,{useEffect,useRef,useState} from 'react'
 
 export function Logo(){
  return <img className="wordmark" src="/webnxtlogo.png" width="451" height="126" alt="Webnxt"/>
@@ -82,7 +83,7 @@ export function Work(){
     <span>{name}<span aria-hidden="true">↗</span></span>
    </button>)}</div>:
    <div className="reel" role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={keys}>
-    <div className="stage">
+    <div className="stage"><World projects={projects} index={index}/>
      {projects.map(([src,name],i)=>{
       const offset=(i-index+projects.length+3)%projects.length-3
       const center=offset===0
@@ -129,4 +130,5 @@ export function Process(){
   ].map(([title,body],i)=><div className="step" key={title}><small>0{i+1}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
  </section>
 }
+
 

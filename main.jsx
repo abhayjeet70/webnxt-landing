@@ -1,4 +1,5 @@
-﻿import React,{useEffect,useRef,useState} from 'react'
+﻿import World from './World.jsx'
+import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/nunito-sans'
@@ -75,19 +76,14 @@ function Header(){
  </div></header>
 }
 function Hero(){
- function tilt(e){
-  if(e.pointerType!=='mouse')return
-  const box=e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--tilt',((e.clientX-box.left)/box.width-.5)*6+'deg')
- }
- return <main id="home" onPointerMove={tilt} onPointerLeave={e=>e.currentTarget.style.removeProperty('--tilt')}>
-  <div className="headline"><h1>Go live for<br/><em>30% less.</em></h1><span className="tag">14 December</span></div>
+ return <main id="home"><div className="headline"><h1>Go live for<br/><em>30% less.</em></h1><span className="tag">14 December</span></div>
   <div className="pitch"><span className="tag">Grand opening</span>
    <p>Save 30% on websites, online stores and social media packages. Starting at ₹5,600.</p>
    <a className="btn" href="#offers">Explore offers ↓</a>
   </div>
   <div className="studio" aria-hidden="true">
    <img src="/studio/0.webp" alt="" fetchPriority="high"/>
+   <World/>
    {actors.map((pos,i)=><img key={i} style={{...pos,animationDelay:-i*.63+'s'}} src={'/studio/'+(i+1)+'.webp'} alt=""/>)}
   </div>
   <svg className="curl" viewBox="0 0 220 200" aria-hidden="true"><path d="M225 8C75 44 97 200 160 157S22 46 14 211"/></svg>
@@ -110,6 +106,7 @@ function App(){
  </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

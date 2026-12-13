@@ -181,3 +181,24 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.panel[data-offset="0"]{transform:none}}
 
+
+/* Keep HTML controls and image fallbacks independent of WebGL. */
+.studio{transform:none}
+.world{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+.world canvas{width:100%;height:100%;display:block}
+.world.rendered{opacity:1}
+.studio:has(.rendered)>img{visibility:hidden;animation:none}
+.stage .world{width:100vw;left:50%;transform:translateX(-50%)}
+.stage:has(.rendered) .panel{background:transparent;border:none;box-shadow:none;transition:none}
+.stage:has(.rendered) .panel img{opacity:0}
+.stage:has(.rendered) .panel[data-offset="0"]{transform:none}
+.stage:has(.rendered) .panel span{right:7%;bottom:8%}
+.studio:has(.rendered){cursor:move}
+
+.studio img:not(:first-child){position:absolute}
+@media(min-width:791px){
+ .studio{width:72%;margin-top:clamp(160px,12vw,260px)}
+}
+.stage .world{top:-16%;bottom:-16%;mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)}
+.stage:has(.rendered) .panel[data-offset="1"]{transform:translateX(99%) scale(.93)}
+.stage:has(.rendered) .panel[data-offset="-1"]{transform:translateX(-99%) scale(.93)}
