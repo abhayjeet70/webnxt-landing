@@ -1,9 +1,5 @@
 ﻿import React,{useEffect,useRef,useState} from 'react'
 
-export function Logo(){
- return <img className="wordmark" src="/webnxtlogo.png" width="451" height="126" alt="Webnxt"/>
-}
-
 const projects=[
  ['sharda','Shree Sharda Events'],['kota','Kota London'],['windsor','Windsor Gate'],
  ['hazar','Hazar Creative Events'],['manasvi','Manasvi Creation'],['poulomi','Poulomi Estates'],
@@ -42,7 +38,7 @@ export function Work(){
    if(dialog.current?.open)return
    const rect=el.getBoundingClientRect()
    const length=rect.height-innerHeight
-   const value=length>0?Math.min(1,Math.max(0,-rect.top/length))*(count-1):0
+   const value=length>0&&!matchMedia('(max-width:760px),(prefers-reduced-motion: reduce)').matches?Math.min(1,Math.max(0,-rect.top/length))*(count-1):0
    if(previous===null)offset.current=index-value
    if(previous!==value)position(value+offset.current)
    previous=value
@@ -56,20 +52,13 @@ export function Work(){
  }
  function open(i){setIndex(i);dialog.current.showModal()}
  const step=delta=>setIndex(i=>wrap(i+delta))
- useEffect(()=>{
-  const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries)if(entry.isIntersecting)entry.target.classList.add('shown')
-  })
-  document.querySelectorAll('.step').forEach(el=>observer.observe(el))
-  return ()=>observer.disconnect()
- },[])
  return <div className={'work '+(grid?'flat':'')} id="work" ref={section}>
  <section className="wrap">
- <div className="workHead"><h2>Our work.</h2><button className="switch" onClick={()=>{
+ <div className="workHead"><div><small>05 / The transformation</small><h2>Selected work.</h2></div><button className="switch" onClick={()=>{
   setGrid(!grid);requestAnimationFrame(()=>section.current.scrollIntoView({behavior:'instant',block:'start'}))
  }}>{grid?'Spiral view':'Grid view'}</button></div>
  {grid?<div className="gallery">{projects.map(([src,name],i)=>
- <button className="project" key={src} onClick={()=>open(i)}><img src={'/'+src+'.webp'} alt=""/><span>{name} ↗</span></button>)}</div>:
+ <button className="project" key={src} onClick={()=>open(i)}><img loading="lazy" src={'/'+src+'.webp'} alt=""/><span>{name} ↗</span></button>)}</div>:
  <div className="reel" onKeyDown={e=>{if(e.key==='ArrowRight')shift(1);if(e.key==='ArrowLeft')shift(-1)}}>
   <div className="stage" ref={track} onPointerDown={e=>gesture.current=e.clientX}
     onPointerUp={e=>{
@@ -83,7 +72,7 @@ export function Work(){
     if(e.detail&&gesture.current==='moved')return
     open(i)
    }}>
-    <img src={'/'+src+'.webp'} draggable="false" alt=""/>
+    <img loading="lazy" src={'/'+src+'.webp'} draggable="false" alt=""/>
     <span>↗</span>
   </button>)}
   </div>

@@ -1,1 +1,3 @@
-﻿Webnxt grand opening. Showcase the 30% launch discount, ten packages and twelve portfolio images on one page. Make WhatsApp enquiries accessible without completing an animation.
+﻿Webnxt / The Next Era / 14 December 2026
+
+A single launch page for Webnxt’s website, online store and social media packages. Keep all ten prices, deliverables, the ₹999 booking advance, project images and direct WhatsApp enquiries. Preserve the original wordmark and teal and ink palette.

@@ -1,4 +1,9 @@
-﻿# Webnxt grand opening
-One React campaign at / with hash anchors #offers, #work and #faq. Run npm ci and npm run dev. Build using npm run build. Test the build with node verify.mjs using installed Chrome.
+﻿# Webnxt | The Next Era
 
-The Webnxt PNG defines the beveled metal silhouette. It crossfades into the header wordmark during native scroll. The gallery arranges twelve Webnxt portfolio images along a perspective helix. Reduced motion uses static branding and manual project controls. Enquiries open WhatsApp drafts. No payment is collected on the page.
+One Vite and React launch page. Run npm ci, then npm run dev. Use npm run build for production and serve dist/ at the domain root. Run node verify.mjs with Chrome installed after building. QA captures go to qa/.
+
+The commercial source is config.mjs. The grand launch is 14 December 2026, midnight IST. Status changes automatically. No offer expiry is configured in the existing terms. Package links open WhatsApp with a draft for the exact package and price. No message or payment is sent automatically.
+
+The hero is a dynamically imported React Three Fiber sculpture with an SVG fallback. Navigation and scrolling are native. GSAP ScrollTrigger coordinates the date, promotional type and service imagery. The two motion WebPs illustrate a concept campaign. The twelve project images are existing Webnxt portfolio assets.
+
+Anchors include #launch, #offers, #packages, #services, #work, #faq and #contact.
