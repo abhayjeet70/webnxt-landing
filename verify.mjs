@@ -12,15 +12,16 @@ try {
  await page.locator('.menu button').click(); await page.locator('#links a').first().click(); await page.waitForSelector('canvas',{timeout:10000})
  await page.evaluate(()=>document.fonts.ready)
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
- for(const [i,count] of [2,3,2,3].entries()){
+ for(const [i,count] of [2,3,2,3,2].entries()){
  await page.locator('.tabs button').nth(i).click()
  const links=await page.locator('.offersBoostCard a').evaluateAll(nodes=>nodes.map(n=>decodeURIComponent(n.href)))
  assert.equal(links.length,count)
  assert(links.every(l=>l.includes('wa.me/919203285340')&&l.includes('₹')))
  }
+ assert.deepEqual(await page.locator('.offersBoostPrice').allInnerTexts().then(t=>t.map(x=>x.match(/₹[\d,]+/)[0])),['₹10,499','₹17,499'])
  await page.locator('summary').first().click()
  assert.equal(await page.locator('details[open]').count(),1)
- await page.locator('.controls button').last().click()
+ await page.locator('.ticks button').nth(1).click()
  await page.waitForSelector('.stage .rendered canvas',{timeout:20000})
  assert.match(await page.locator('.controls h3').innerText(),/shree sharda events/i)
  await page.keyboard.press('ArrowLeft')

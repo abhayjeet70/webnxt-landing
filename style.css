@@ -159,6 +159,7 @@ body:has(dialog[open]){overflow:hidden}
  aside div,.tabs{display:grid;grid-template-columns:repeat(2,1fr);text-align:center}
  aside b{display:none} aside div{gap:14px 5px;font-size:clamp(14px,4vw,21px)}
  .tabs button{padding:12px 4px;font-size:14px}
+ .tabs button:last-child:nth-child(odd){grid-column:1/-1}
  .art{width:18%;top:48px;right:0}
  #offers h2{max-width:78%;font-size:9vw}
  article{padding:24px}

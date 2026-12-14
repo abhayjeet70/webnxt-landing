@@ -12,7 +12,8 @@ const PROJECT_PAIRS = {
   'Landing pages': ['landing/puravankara-provident-kiadb', 'landing/poulomi-estates'],
   Websites: ['websites/sanctuary-architects', 'websites/windsor'],
   'E-commerce': ['ecommerce/tatvah-luxe', 'ecommerce/anvaya-art'],
-  'Social media': ['social/sav-zaman-uk', 'social/sav-zaman-dubai']
+  'Social media': ['social/sav-zaman-uk', 'social/sav-zaman-dubai'],
+  'Digital marketing': ['websites/aura-energy', 'websites/lejeune-medspa']
 }
 
 function OfferPreview({ category }) {
@@ -204,7 +205,7 @@ export function OffersSection() {
   const subline =
     launchLabel() === 'GRAND LAUNCH TODAY'
       ? 'GRAND LAUNCH TODAY — 30% OFF'
-      : '14 DECEMBER — GRAND LAUNCH SPECIAL'
+      : '14 DECEMBER ONWARDS — GRAND LAUNCH OFFER'
 
   useEffect(() => {
     const section = sectionRef.current
@@ -550,7 +551,7 @@ export function CinematicFooter() {
     { href: 'https://webnxt.co/', label: 'About Webnxt ↗' }
   ]
 
-  const serviceAnchors = services.slice(0, 4).map(s => ({
+  const serviceAnchors = services.slice(0, 5).map(s => ({
     href: '#offers',
     label: s.label
   }))

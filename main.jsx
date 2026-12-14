@@ -36,7 +36,7 @@ function Header() {
           <Logo />
         </a>
         <a className="btn dark" href={hello}>
-          Let’s talk <span>✦</span>
+          Claim offer <span>✦</span>
         </a>
         <div
           className="menu"

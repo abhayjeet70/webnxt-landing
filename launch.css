@@ -1905,12 +1905,16 @@ main.hero h1.heroHeadline {
   position:relative;
   font:400 10.1cqw/1.16 Anton,sans-serif;
   letter-spacing:-.035em;
-  margin:1cqw 0 2cqw;
+  margin:1cqw 0 3.4cqw;
   text-shadow:.4cqw .65cqw #0d948837;
 }
 .launchDate:after {
-  content:"";position:absolute;left:0;bottom:6%;width:80%;height:.85cqw;
+  content:"";position:absolute;left:0;bottom:6%;width:68%;height:.85cqw;
   background:linear-gradient(90deg,#0ab6aa,transparent);border-radius:1em;
+}
+.launchOnwards {
+  position:absolute;right:0;top:92%;
+  font-size:.27em;line-height:1;letter-spacing:.06em;color:#007f76;text-shadow:none;
 }
 .launchCopy h1 {font-size:4.85cqw;line-height:1.15;color:#007e73}
 .launchCopy h1 > span,.launchDeal span {color:var(--ink)}

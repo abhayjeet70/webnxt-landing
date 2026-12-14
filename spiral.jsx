@@ -73,9 +73,9 @@ const services = [
     blurb: 'Campaign creative, search-ready pages and growth assets that connect your brand to buyers.',
     image: '/work/websites/aura-energy.webp',
     detailImage: '/work/websites/lejeune-medspa.webp',
-    offer: 'Bundle with launch pricing — ask on WhatsApp',
-    ctaHref: WA,
-    ctaLabel: 'Chat about campaigns'
+    offer: '30% off — from ₹10,499 after discount',
+    ctaHref: '#offers',
+    ctaLabel: 'See ads packages'
   },
   {
     id: 'branding',

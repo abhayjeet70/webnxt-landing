@@ -16,10 +16,14 @@ export const offers = {
     ['Social Basic', 15000, 'Four posts a week across Instagram, Facebook and LinkedIn.'],
     ['Social Standard', 25000, 'Five posts a week with social management, video editing and graphic design.'],
     ['Social Advanced', 50000, 'Add creative direction and a dedicated shoot to your social content plan.']
+  ],
+  'Digital marketing': [
+    ['Meta Ads', 14999, 'One month of Meta ads with ads setup, graphics and lead generation.'],
+    ['Google + Meta Ads', 24999, 'One month of Google and Meta ads with full ads setup, plus video shooting, editing and generation.']
   ]
 }
 
-export const money = n => '₹' + n.toLocaleString('en-IN')
+export const money = n => '₹' + Math.round(n).toLocaleString('en-IN')
 export const chat = message =>
   'https://wa.me/919203285340?text=' + encodeURIComponent(message)
 export const hello = chat("Hi Webnxt! I'd like to discuss your 30% grand opening offer.")
@@ -63,7 +67,7 @@ export const services = [
     title: 'Digital Marketing',
     label: 'Digital marketing',
     blurb: 'Campaign creative, search-ready pages and growth assets that connect your brand to buyers.',
-    offer: 'Ask about launch bundles'
+    offer: 'From ₹10,499 with 30% off'
   },
   {
     id: 'branding',
@@ -136,15 +140,15 @@ export const work = {
 export const faqs = [
   [
     'What is the Webnxt grand launch offer?',
-    'Webnxt’s grand opening offer is 30% off everything: landing pages, websites, e-commerce and social media. Starting prices begin at ₹5,600 after discount.'
+    'Webnxt’s grand opening offer is 30% off everything: landing pages, websites, e-commerce, social media and digital marketing. Starting prices begin at ₹5,600 after discount.'
   ],
   [
     'Which services are included in the 30% discount?',
-    'Everything. All Webnxt services are 30% off, including every landing page, website, e-commerce and social media package on this page. We’ll confirm your scope and opening price on WhatsApp before you book.'
+    'Everything. All Webnxt services are 30% off, including every landing page, website, e-commerce, social media and digital marketing package on this page. We’ll confirm your scope and opening price on WhatsApp before you book.'
   ],
   [
     'When does the launch offer begin?',
-    'The grand launch is on 14 December. Reach out anytime to discuss packages — we’ll confirm current opening pricing with you directly.'
+    'The grand launch offer runs from 14 December onwards. Reach out anytime to discuss packages — we’ll confirm current opening pricing with you directly.'
   ],
   [
     'How long is the offer available?',
@@ -164,7 +168,7 @@ export const faqs = [
   ],
   [
     'Does Webnxt provide digital marketing services?',
-    'Webnxt builds campaign-ready digital experiences and creative for growth. Tell us your goals on WhatsApp and we’ll recommend the right package mix.'
+    'Yes. Meta Ads covers one month of Meta ads with ads setup, graphics and lead generation. Google + Meta Ads covers one month on both platforms with full ads setup, plus video shooting, editing and generation.'
   ],
   [
     'Can I request a customized package?',
